@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volta EV — Electric bikes, kekes and cars for Nigeria</title>
-<meta name="description" content="Volta EV connects Nigerian transporters with electric motorcycles, kekes and cars. Buy for cash, hire with small weekly payments, or let us find the right seller for you.">
+<title>Volta | Electric okadas, kekes and cars in Nigeria</title>
+<meta name="description" content="Buy or hire electric motorcycles, kekes and cars in Nigeria. Pay weekly, charge on solar, and spend less than you do on petrol.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,206 +16,302 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="logo" aria-label="Volta home">
-      <img src="assets/logo-mark.svg" alt="" width="36" height="36">
+      <img src="assets/logo-mark.svg" alt="" width="32" height="32">
       <span>volta</span>
     </a>
-    <nav class="links" id="menu">
-      <a href="#how">How it works</a>
-      <a href="#market">Vehicles</a>
-      <a href="#hire">Hire</a>
-      <a href="#deal">Deal desk</a>
-      <a href="#fleet">Fleet</a>
-      <a href="#contact" class="btn small">Talk to us</a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="#vehicles">Vehicles</a>
+      <a href="#savings">Savings</a>
+      <a href="#hire">Hire to own</a>
+      <a href="#fleets">For fleets</a>
+      <a href="#faq">Help</a>
     </nav>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <div class="nav-actions">
+      <a href="#fleets" class="link-quiet">Bulk orders</a>
+      <a href="#hire" class="btn btn-dark">Apply to hire</a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
 <main id="top">
 
+<!-- Hero: headline + search, with the Volta current behind it -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Electric mobility for Nigeria</p>
-      <h1>Stop buying fuel.<br>Start earning more.</h1>
-      <p class="lede">Electric okadas, kekes and cars for riders, transporters and fleets. Buy for cash, hire with small weekly payments, or let us find the right seller for you.</p>
-      <div class="cta-row">
-        <a href="#hire" class="btn">Hire a vehicle</a>
-        <a href="#market" class="btn ghost">See vehicles</a>
+  <div class="current" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Electric okadas and kekes that pay for themselves.</h1>
+      <p class="hero-sub">Buy one outright or hire it for a weekly payment that costs less than the petrol you buy today. Charged on solar, serviced in Lagos.</p>
+    </div>
+
+    <form class="finder" id="finder" aria-label="Find a vehicle">
+      <div class="finder-tabs" role="tablist">
+        <button type="button" role="tab" class="tab is-on" aria-selected="true" data-mode="hire">Hire to own</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-mode="buy">Buy for cash</button>
       </div>
-      <ul class="facts">
-        <li><strong>5×</strong> cheaper to run than petrol</li>
-        <li><strong>0%</strong> import duty on EVs</li>
-        <li><strong>~100 km</strong> per charge (e-bike)</li>
-      </ul>
-    </div>
-    <div class="hero-card" aria-hidden="true">
-      <div class="saving">
-        <p class="small-label">A 200 km day</p>
-        <div class="bar-row"><span>Petrol</span><div class="bar petrol"></div><b>₦22,500</b></div>
-        <div class="bar-row"><span>Electric</span><div class="bar ev"></div><b>₦4,500</b></div>
-        <p class="note">Estimate from Nigeria’s Pi-CNG &amp; EV office, 2026.</p>
+      <div class="finder-fields">
+        <label>
+          <span>Vehicle</span>
+          <select id="f-type">
+            <option value="all">Any vehicle</option>
+            <option value="bike">Electric okada</option>
+            <option value="keke">Electric keke</option>
+            <option value="car">Car</option>
+          </select>
+        </label>
+        <label>
+          <span>City</span>
+          <select id="f-city">
+            <option>Lagos</option>
+            <option>Abuja</option>
+            <option>Kano</option>
+          </select>
+        </label>
+        <label>
+          <span id="f-budget-label">Weekly budget</span>
+          <select id="f-budget">
+            <option value="any">No limit</option>
+            <option value="30000">Up to ₦30,000</option>
+            <option value="40000">Up to ₦40,000</option>
+          </select>
+        </label>
+        <button class="btn btn-lime" type="submit">Show vehicles</button>
       </div>
-    </div>
+    </form>
+
+    <ul class="proof">
+      <li><b>₦4,500</b> to cover 200 km on electric, against ₦22,500 on petrol</li>
+      <li><b>0%</b> import duty and no VAT on electric vehicles</li>
+      <li><b>18–24 months</b> and the vehicle is yours</li>
+    </ul>
   </div>
 </section>
 
-<section id="how" class="section">
+<!-- Shop by type -->
+<section class="band">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>Three ways to get on the road</h2>
-    <div class="grid3">
-      <article class="card">
-        <span class="badge">1</span>
-        <h3>Buy for cash</h3>
-        <p>Pick an electric bike, keke or car from our stock. We handle clearing, papers and delivery in Lagos.</p>
-      </article>
-      <article class="card">
-        <span class="badge">2</span>
-        <h3>Hire to own</h3>
-        <p>Pay a small deposit, then a weekly amount. After 18–24 months, the vehicle is yours.</p>
-      </article>
-      <article class="card">
-        <span class="badge">3</span>
-        <h3>We find it for you</h3>
-        <p>Need a model we don’t stock, or many vehicles at once? Our deal desk finds a trusted seller and gets you a good price.</p>
-      </article>
+    <div class="head-row">
+      <h2>What do you drive for work?</h2>
+    </div>
+    <div class="types">
+      <button class="type" data-jump="bike">
+        <span class="type-art" data-art="bike"></span>
+        <span class="type-name">Okada</span>
+        <span class="type-from">Hire from ₦25,000 a week</span>
+      </button>
+      <button class="type" data-jump="keke">
+        <span class="type-art" data-art="keke"></span>
+        <span class="type-name">Keke</span>
+        <span class="type-from">Hire from ₦35,000 a week</span>
+      </button>
+      <button class="type" data-jump="car">
+        <span class="type-art" data-art="car"></span>
+        <span class="type-name">Car</span>
+        <span class="type-from">Hybrids and EVs, sourced to order</span>
+      </button>
     </div>
   </div>
 </section>
 
-<section id="market" class="section alt">
+<!-- Listings -->
+<section id="vehicles" class="band band-tint">
   <div class="wrap">
-    <p class="eyebrow">Vehicles</p>
-    <h2>Pick your vehicle</h2>
-    <div class="filters" role="group" aria-label="Filter vehicles">
-      <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="bike">E-motorcycles</button>
-      <button class="chip" data-filter="keke">E-kekes</button>
-      <button class="chip" data-filter="car">Cars</button>
-    </div>
-    <div class="grid3" id="vehicles"></div>
-    <p class="fine">Prices are guides in naira and can change with the exchange rate. Ask us for today’s price.</p>
-  </div>
-</section>
-
-<section id="hire" class="section">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Hire to own</p>
-      <h2>See your weekly payment</h2>
-      <p class="lede small">Choose a vehicle to see what you pay. The weekly amount is usually less than the fuel you stop buying.</p>
-      <div class="calc">
-        <label for="calc-vehicle">Vehicle</label>
-        <select id="calc-vehicle">
-          <option value="bike">Volta Okada (e-motorcycle)</option>
-          <option value="keke">Volta Keke (e-tricycle)</option>
-        </select>
-        <div class="calc-out">
-          <div><span>Deposit</span><b id="c-deposit">₦100,000</b></div>
-          <div><span>Every week</span><b id="c-weekly">₦25,000</b></div>
-          <div><span>For</span><b id="c-weeks">78 weeks</b></div>
-          <div><span>Per working day</span><b id="c-daily">≈ ₦4,200</b></div>
+    <div class="head-row">
+      <div>
+        <h2>Vehicles in stock</h2>
+        <p class="muted" id="result-count">6 vehicles</p>
+      </div>
+      <div class="list-tools">
+        <div class="chips" role="group" aria-label="Filter by type">
+          <button class="chip is-on" data-filter="all">All</button>
+          <button class="chip" data-filter="bike">Okadas</button>
+          <button class="chip" data-filter="keke">Kekes</button>
+          <button class="chip" data-filter="car">Cars</button>
         </div>
       </div>
     </div>
-    <form class="form" id="hire-form">
-      <h3>Apply to hire</h3>
-      <label>Full name<input name="name" required autocomplete="name"></label>
-      <label>Phone (WhatsApp)<input name="phone" required type="tel" autocomplete="tel" placeholder="080..."></label>
-      <label>City<select name="city"><option>Lagos</option><option>Abuja</option><option>Kano</option><option>Other</option></select></label>
-      <label>Vehicle<select name="vehicle"><option>Volta Okada (e-motorcycle)</option><option>Volta Keke (e-tricycle)</option></select></label>
-      <label>What do you use it for?<select name="use"><option>Okada / passengers</option><option>Keke / passengers</option><option>Delivery / dispatch</option><option>Other work</option></select></label>
-      <button class="btn" type="submit">Send on WhatsApp</button>
-      <p class="fine">You’ll need a valid ID and one guarantor. We reply within one working day.</p>
-    </form>
+    <div class="listings" id="listings"></div>
+    <p class="fine">Cash prices follow the exchange rate and can change. Message us for today’s price.</p>
   </div>
 </section>
 
-<section id="deal" class="section dark">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Deal desk</p>
-      <h2>Buying for a fleet, union or company?</h2>
-      <p class="lede small">Tell us what you need. We compare trusted sellers in Nigeria and factories in China, then bring you the best offer. Sellers pay our fee, not you.</p>
-      <ul class="ticks">
-        <li>Bulk prices for 10 to 1,000 vehicles</li>
-        <li>Quality checks before shipping</li>
-        <li>Clearing, papers and registration handled</li>
-      </ul>
+<!-- Savings calculator -->
+<section id="savings" class="band">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>See what you stop spending on fuel.</h2>
+      <p class="lede">Move the slider to the distance you cover in a normal working day. We compare it with petrol at today’s pump price.</p>
+      <p class="fine">Based on Nigeria’s Pi-CNG &amp; EV office estimate: ₦22,500 of petrol against ₦4,500 of charging for 200 km.</p>
     </div>
-    <form class="form" id="deal-form">
-      <h3>Request a quote</h3>
-      <label>Company or union name<input name="company" required></label>
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Phone (WhatsApp)<input name="phone" required type="tel" autocomplete="tel"></label>
-      <label>What do you need?<select name="type"><option>E-motorcycles</option><option>E-kekes</option><option>Cars (hybrid / EV)</option><option>A mix</option></select></label>
-      <label>How many?<input name="qty" type="number" min="1" value="10"></label>
-      <button class="btn" type="submit">Send request</button>
-    </form>
-  </div>
-</section>
-
-<section id="fleet" class="section">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Fleet dashboard</p>
-      <h2>Every vehicle, on one screen</h2>
-      <p class="lede small">Fleet owners see where each vehicle is, how healthy its battery is, and who has paid this week.</p>
-      <ul class="ticks dark-ticks">
-        <li>GPS location of every vehicle</li>
-        <li>Battery health alerts</li>
-        <li>Weekly payment tracking and reminders</li>
-      </ul>
-      <p class="fine">Preview with sample data. Coming soon for Volta fleet customers.</p>
-    </div>
-    <div class="dash" aria-label="Fleet dashboard preview with sample data">
-      <div class="dash-head"><b>My fleet</b><span>Sample data</span></div>
-      <div class="kpis">
-        <div><span>Vehicles</span><b>24</b></div>
-        <div><span>Paid this week</span><b>21</b></div>
-        <div><span>Low battery</span><b>2</b></div>
+    <div class="calc">
+      <label class="calc-slider">
+        <span>Distance per day</span>
+        <output id="km-out">120 km</output>
+        <input type="range" id="km" min="20" max="250" step="10" value="120">
+      </label>
+      <div class="calc-rows">
+        <div class="calc-row">
+          <span>Petrol, per week</span>
+          <b id="petrol-week">₦81,000</b>
+          <div class="meter"><i class="meter-petrol" id="m-petrol"></i></div>
+        </div>
+        <div class="calc-row">
+          <span>Electric, per week</span>
+          <b id="ev-week">₦16,200</b>
+          <div class="meter"><i class="meter-ev" id="m-ev"></i></div>
+        </div>
       </div>
-      <table>
-        <thead><tr><th>Vehicle</th><th>Rider</th><th>Battery</th><th>This week</th></tr></thead>
-        <tbody id="dash-rows"></tbody>
-      </table>
+      <div class="calc-total">
+        <span>You keep about</span>
+        <b id="saving-week">₦64,800 a week</b>
+      </div>
+      <p class="fine">Six working days a week. Your real cost depends on load, roads and the price of fuel.</p>
     </div>
   </div>
 </section>
 
-<section class="section alt">
-  <div class="wrap">
-    <p class="eyebrow">Why Volta</p>
-    <h2>Built for Nigerian roads and Nigerian power</h2>
-    <div class="grid3">
-      <article class="card"><h3>Solar charging</h3><p>Our Lagos hub charges with solar, so you are not waiting for NEPA.</p></article>
-      <article class="card"><h3>Service and parts</h3><p>Trained mechanics and spare parts from the makers, close to you.</p></article>
-      <article class="card"><h3>Straight from the source</h3><p>We buy directly from trusted factories, so you get fair prices and real warranties.</p></article>
+<!-- Hire to own -->
+<section id="hire" class="band band-tint">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Hire to own, in three steps.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Apply in five minutes</h3>
+          <p>Tell us who you are and what you drive. Bring a valid ID and one guarantor.</p>
+        </li>
+        <li>
+          <h3>Pay a small deposit</h3>
+          <p>₦100,000 for an okada or ₦250,000 for a keke. You ride away the same week.</p>
+        </li>
+        <li>
+          <h3>Pay weekly, then it’s yours</h3>
+          <p>₦25,000 a week for 78 weeks, or ₦35,000 a week for 104 weeks on a keke. Battery swaps and servicing included at our hub.</p>
+        </li>
+      </ol>
+    </div>
+    <form class="panel" id="hire-form">
+      <h3>Apply to hire</h3>
+      <p class="muted">We reply on WhatsApp within one working day.</p>
+      <label>Full name<input name="Name" required autocomplete="name"></label>
+      <label>WhatsApp number<input name="Phone" required type="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+      <div class="two-col">
+        <label>Vehicle<select name="Vehicle"><option>Electric okada</option><option>Electric keke</option></select></label>
+        <label>City<select name="City"><option>Lagos</option><option>Abuja</option><option>Kano</option></select></label>
+      </div>
+      <label>What you use it for<select name="Work"><option>Carrying passengers</option><option>Deliveries and dispatch</option><option>Market goods</option><option>Something else</option></select></label>
+      <button class="btn btn-dark btn-block" type="submit">Send application on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- Fleets -->
+<section id="fleets" class="band band-ink">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Running ten vehicles or a thousand?</h2>
+      <p class="lede">Logistics companies, transport unions and ride-hailing fleets buy through our deal desk. We source from trusted makers in China and dealers in Nigeria, check every unit before it ships, and handle clearing and registration.</p>
+      <dl class="facts">
+        <div><dt>Bulk pricing</dt><dd>From 10 units</dd></div>
+        <div><dt>Delivery to Lagos</dt><dd>About 5 weeks from order</dd></div>
+        <div><dt>Our fee</dt><dd>Paid by the seller, not you</dd></div>
+      </dl>
+      <form class="inline-form" id="deal-form">
+        <label class="sr" for="d-company">Company or union</label>
+        <input id="d-company" name="Company" placeholder="Company or union name" required>
+        <label class="sr" for="d-qty">How many vehicles</label>
+        <input id="d-qty" name="Vehicles needed" type="number" min="1" placeholder="How many?" required>
+        <button class="btn btn-lime" type="submit">Request a quote</button>
+      </form>
+    </div>
+
+    <div class="console" aria-label="Fleet dashboard preview with sample data">
+      <div class="console-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span>Fleet · Ikeja depot</span>
+      </div>
+      <div class="console-body">
+        <div class="console-kpis">
+          <div><span>On the road</span><b>22 of 24</b></div>
+          <div><span>Paid this week</span><b>₦735,000</b></div>
+          <div><span>Needs a swap</span><b>2</b></div>
+        </div>
+        <table>
+          <thead><tr><th>Vehicle</th><th>Rider</th><th>Battery</th><th>This week</th></tr></thead>
+          <tbody id="console-rows"></tbody>
+        </table>
+        <p class="console-note">Sample data. The fleet dashboard opens to Volta fleet customers in 2027.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="section dark">
-  <div class="wrap contact">
-    <div>
-      <h2>Ready to go electric?</h2>
-      <p class="lede small">Chat with us on WhatsApp or visit our Lagos office.</p>
-    </div>
-    <div class="contact-list">
-      <a class="btn" id="wa-link" href="#">Chat on WhatsApp</a>
-      <p>[Office address, Lagos]</p>
-      <p>[email@volta-ev.ng]</p>
+<!-- FAQ -->
+<section id="faq" class="band">
+  <div class="wrap faq-wrap">
+    <h2>Questions riders ask us</h2>
+    <div class="faq">
+      <details>
+        <summary>What happens when there’s no light?</summary>
+        <p>Our Lagos hub charges from solar panels, not the grid. When your battery runs low, you swap it for a full one at the hub in a few minutes.</p>
+      </details>
+      <details>
+        <summary>How far can I go on one charge?</summary>
+        <p>About 100 km on an okada battery in normal city riding. Heavy loads and long hills bring that down a little.</p>
+      </details>
+      <details>
+        <summary>What do I need to apply?</summary>
+        <p>A valid ID (NIN slip, voter’s card, driver’s licence or passport), one guarantor, and the deposit.</p>
+      </details>
+      <details>
+        <summary>What if I miss a weekly payment?</summary>
+        <p>Call us early and we’ll agree a plan. Vehicles carry GPS, and after repeated missed payments the vehicle is paused until you catch up.</p>
+      </details>
+      <details>
+        <summary>Who fixes it when something breaks?</summary>
+        <p>Our trained mechanics, with parts from the maker. Servicing is included while you’re on a hire plan.</p>
+      </details>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <a href="#top" class="logo small-logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
-    <p>© <span id="year"></span> Volta EV Nigeria. Electric mobility for everyone who works on the road.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <p>Electric vehicles for people who work on Nigerian roads.</p>
+        <a class="btn btn-lime btn-small" id="wa-link" href="#">Chat on WhatsApp</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Vehicles</h4>
+          <a href="#vehicles">Electric okadas</a>
+          <a href="#vehicles">Electric kekes</a>
+          <a href="#vehicles">Cars</a>
+        </div>
+        <div>
+          <h4>Ways to pay</h4>
+          <a href="#hire">Hire to own</a>
+          <a href="#vehicles">Buy for cash</a>
+          <a href="#fleets">Bulk orders</a>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <p>[Office address, Lagos]</p>
+          <p>[email@volta-ev.ng]</p>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Volta EV Nigeria</p>
+      <p>Prices in naira. Figures are estimates and can change.</p>
+    </div>
   </div>
 </footer>
 
