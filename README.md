@@ -20,7 +20,10 @@ Address and email are in `index.html`. Search for `[Office address` and `[email`
 
 ## Files
 
-- `index.html`: the page
+- `index.html`: the homepage
+- `connect.html`: Volta Connect (agent business)
+- `direct.html`: Volta Direct (import and sell)
+- `hire.html`: Volta Hire (hire to own)
 - `styles.css`: colours and layout
 - `script.js`: vehicles, calculator and forms
 - `assets/logo-mark.svg`: the Volta logo
