@@ -6,19 +6,37 @@ const WHATSAPP_NUMBER = "2340000000000";
 // Vehicles on the site. Change names, prices and details here.
 // weekly: the hire payment per week (use 0 if the vehicle is cash or order only).
 const VEHICLES = [
-  { type: "bike", name: "Volta Okada S", tag: "In stock, Lagos", cash: "₦1,350,000", weekly: 25000,
+  { type: "bike", name: "Volta Okada S", tag: "In stock, Lagos", cash: "₦1,350,000", weekly: 25000, photo: "okada",
     specs: ["About 100 km per charge", "Swap batteries at the Volta hub", "Built for passengers and dispatch"] },
-  { type: "bike", name: "Volta Dispatch", tag: "In stock, Lagos", cash: "₦1,450,000", weekly: 27000,
+  { type: "bike", name: "Volta Dispatch", tag: "In stock, Lagos", cash: "₦1,450,000", weekly: 27000, photo: "dispatch",
     specs: ["Rear rack for delivery boxes", "GPS tracking included", "Bulk prices for logistics firms"] },
-  { type: "keke", name: "Volta Keke 3", tag: "In stock, Lagos", cash: "₦3,100,000", weekly: 35000,
+  { type: "keke", name: "Volta Keke 3", tag: "In stock, Lagos", cash: "₦3,100,000", weekly: 35000, photo: "keke",
     specs: ["Three passengers and the driver", "Swappable battery pack", "For keke operators and fleets"] },
-  { type: "keke", name: "Volta Keke Cargo", tag: "Arriving January", cash: "₦3,300,000", weekly: 38000,
+  { type: "keke", name: "Volta Keke Cargo", tag: "Arriving January", cash: "₦3,300,000", weekly: 38000, photo: "kekeCargo",
     specs: ["Flatbed for market goods", "Strong rear suspension", "Bulk deals for cooperatives"] },
-  { type: "car", name: "Range-extender SUV", tag: "Sourced to order", cash: "Price on request", weekly: 0,
+  { type: "car", name: "Range-extender SUV", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "suv",
     specs: ["Electric drive with petrol backup", "No public charger needed", "For professionals and company fleets"] },
-  { type: "car", name: "Hybrid saloon", tag: "Sourced to order", cash: "Price on request", weekly: 0,
+  { type: "car", name: "Hybrid saloon", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "saloon",
     specs: ["Uses far less fuel", "Easy to service in Nigeria", "Suits ride-hailing work"] }
 ];
+
+// Photos (free to use under the Unsplash License). Every vehicle faces right:
+// "flip: true" mirrors a photo that faces left. "focus" says which part of the photo to keep.
+const PHOTOS = {
+  okada:     { id: "1623079399942-368de709ea32", focus: "30% 70%", flip: false, alt: "Electric scooter-style okada parked beside a wall charger" },
+  dispatch:  { id: "1610267037558-fc6443c78947", focus: "60% 60%", flip: false, alt: "Black electric okada parked in a courtyard" },
+  keke:      { id: "1738555181172-7a26a8d5843e", focus: "50% 60%", flip: false, alt: "Yellow keke parked on the roadside" },
+  kekeCargo: { id: "1763472054831-14005b3ee0eb", focus: "80% 70%", flip: false, alt: "Yellow keke parked in front of a shop shutter" },
+  suv:       { id: "1711921127509-ad697497c7f3", focus: "40% 60%", flip: false, alt: "Silver electric SUV on a gravel road" },
+  saloon:    { id: "1638618164682-12b986ec2a75", focus: "50% 72%", flip: true,  alt: "White hybrid saloon car parked outdoors" }
+};
+const TYPE_PHOTO = { bike: "okada", keke: "keke", car: "suv" };
+
+function photoTag(key, sizes) {
+  const p = PHOTOS[key];
+  const url = (w) => `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=${w}&q=70`;
+  return `<img class="photo${p.flip ? " flip" : ""}" src="${url(800)}" srcset="${url(480)} 480w, ${url(800)} 800w, ${url(1200)} 1200w" sizes="${sizes}" style="object-position:${p.focus}" alt="${p.alt}" loading="lazy" decoding="async">`;
+}
 
 // Fuel numbers for the savings calculator (naira per km).
 // From the 200 km estimate: ₦22,500 petrol, ₦4,500 charging.
@@ -71,7 +89,7 @@ function renderListings() {
   }
   listingsEl.innerHTML = list.map((v) => `
     <article class="listing">
-      <div class="listing-art">${ART[v.type]}<span class="listing-tag">${v.tag}</span></div>
+      <div class="listing-art">${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px")}<span class="listing-tag">${v.tag}</span></div>
       <div class="listing-body">
         <span class="listing-kind">${KIND[v.type]}</span>
         <h3>${v.name}</h3>
@@ -95,7 +113,7 @@ function setType(type) {
 $$(".chip").forEach((c) => c.addEventListener("click", () => setType(c.dataset.filter)));
 
 // Shop-by-type tiles (home)
-$$(".type-art").forEach((el) => (el.innerHTML = ART[el.dataset.art]));
+$$(".type-art").forEach((el) => (el.innerHTML = photoTag(TYPE_PHOTO[el.dataset.art], "(max-width: 640px) 100vw, 380px")));
 $$(".type").forEach((t) => t.addEventListener("click", () => {
   setType(t.dataset.jump);
   $("#vehicles").scrollIntoView();
