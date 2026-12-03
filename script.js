@@ -16,19 +16,19 @@ const VEHICLES = [
     specs: ["Flatbed for market goods", "Strong rear suspension", "Bulk deals for cooperatives"] },
   { type: "car", name: "Range-extender SUV", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "suv",
     specs: ["Electric drive with petrol backup", "No public charger needed", "For professionals and company fleets"] },
-  { type: "car", name: "Hybrid saloon", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "saloon",
+  { type: "car", name: "Hybrid crossover", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "saloon",
     specs: ["Uses far less fuel", "Easy to service in Nigeria", "Suits ride-hailing work"] }
 ];
 
 // Photos (free to use under the Unsplash License). Every vehicle faces right:
 // "flip: true" mirrors a photo that faces left. "focus" says which part of the photo to keep.
 const PHOTOS = {
-  okada:     { id: "1623079399942-368de709ea32", focus: "30% 70%", flip: false, alt: "Electric scooter-style okada parked beside a wall charger" },
+  okada:     { id: "1623079399942-368de709ea32", focus: "15% 70%", flip: false, alt: "Electric scooter-style okada parked beside a wall charger" },
   dispatch:  { id: "1610267037558-fc6443c78947", focus: "60% 60%", flip: false, alt: "Black electric okada parked in a courtyard" },
   keke:      { id: "1738555181172-7a26a8d5843e", focus: "50% 60%", flip: false, alt: "Yellow keke parked on the roadside" },
-  kekeCargo: { id: "1763472054831-14005b3ee0eb", focus: "80% 70%", flip: false, alt: "Yellow keke parked in front of a shop shutter" },
+  kekeCargo: { id: "1742282302368-823c94c174ea", focus: "55% 75%", flip: true,  alt: "Black keke parked at the roadside" },
   suv:       { id: "1711921127509-ad697497c7f3", focus: "40% 60%", flip: false, alt: "Silver electric SUV on a gravel road" },
-  saloon:    { id: "1638618164682-12b986ec2a75", focus: "50% 72%", flip: true,  alt: "White hybrid saloon car parked outdoors" }
+  saloon:    { id: "1657180220872-3cb760683349", focus: "50% 65%", flip: false, alt: "White hybrid crossover parked on a road" }
 };
 const TYPE_PHOTO = { bike: "okada", keke: "keke", car: "suv" };
 
