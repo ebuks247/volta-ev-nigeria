@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta Direct | Factory-direct electric vehicles in Lagos</title>
+<meta name="description" content="Volta Direct buys electric okadas and kekes straight from trusted factories in China and sells them in Nigeria for cash.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="direct">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo" aria-label="Volta home">
+      <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+      <span>volta</span>
+    </a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="index.html#vehicles">Vehicles</a>
+      <div class="has-menu">
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="dropdown" id="biz-menu">
+          <a class="drop-item" href="connect.html">
+            <span class="drop-icon drop-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Connect</b><small>We match EV sellers with fleets, unions and riders, for a fee the seller pays.</small></span>
+          </a>
+          <a class="drop-item" href="direct.html" aria-current="page">
+            <span class="drop-icon drop-direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Direct</b><small>Factory-direct okadas and kekes, imported from China and sold for cash in Lagos.</small></span>
+          </a>
+          <a class="drop-item" href="hire.html">
+            <span class="drop-icon drop-hire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Hire</b><small>Small deposit, weekly payments, and the vehicle is yours in 18 to 24 months.</small></span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#savings">Savings</a>
+      <a href="index.html#faq">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
+      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero hero-page hero-direct">
+  <div class="current" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker">Volta Direct</p>
+    <h1>Electric okadas and kekes, straight from the factory to Lagos.</h1>
+    <p class="hero-sub">We buy from trusted makers in China, check every unit before it ships, and sell to you for cash. No layers of traders, so you pay closer to the factory price.</p>
+    <div class="hero-ctas">
+      <a href="#models" class="btn btn-lime">See models and prices</a>
+      <a href="#order" class="btn btn-ghost-light">Place an order</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-first">
+  <div class="wrap">
+    <div class="head-row">
+      <h2>From the factory floor to your street</h2>
+      <p class="muted">About five to seven weeks for new orders</p>
+    </div>
+    <ol class="route">
+      <li>
+        <span class="route-when">Week 1</span>
+        <h3>Order and deposit</h3>
+        <p>You choose the model and pay a deposit. Stock already in Lagos is ready the same week.</p>
+      </li>
+      <li>
+        <span class="route-when">Week 1 to 2</span>
+        <h3>Checked at the factory</h3>
+        <p>Our team in China inspects batteries, brakes and frames before anything is packed.</p>
+      </li>
+      <li>
+        <span class="route-when">Week 2 to 6</span>
+        <h3>Shipped to Lagos</h3>
+        <p>By sea to Apapa or Tin Can, about four to five weeks on the water.</p>
+      </li>
+      <li>
+        <span class="route-when">Week 6 to 7</span>
+        <h3>Cleared and registered</h3>
+        <p>We clear customs, handle SONCAP and plate numbers, and deliver to you.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="models" class="band band-tint">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2>Models and cash prices</h2>
+        <p class="muted" id="result-count"></p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button class="chip is-on" data-filter="all">All</button>
+        <button class="chip" data-filter="bike">Okadas</button>
+        <button class="chip" data-filter="keke">Kekes</button>
+      </div>
+    </div>
+    <div class="listings" id="listings" data-show="cash"></div>
+    <p class="fine">Prices follow the exchange rate. We confirm your price in writing before you pay a deposit.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Why buying direct costs less</h2>
+      <p class="lede">Most electric vehicles in Nigeria pass through two or three traders before they reach you. Each one adds a margin. We cut them out.</p>
+    </div>
+    <div class="ladder" aria-label="How the price builds up">
+      <div class="ladder-row"><span>Factory price</span><i style="--w:62%"></i></div>
+      <div class="ladder-row"><span>Shipping and clearing</span><i style="--w:12%;--x:62%" class="add"></i></div>
+      <div class="ladder-row"><span>Trader margins (skipped)</span><i style="--w:22%;--x:74%" class="skip"></i></div>
+      <div class="ladder-row total"><span>What you pay at Volta Direct</span><i style="--w:74%"></i></div>
+      <p class="fine">Illustration. Real savings depend on the model and order size.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="band band-ink">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Place an order</h2>
+      <p class="lede">Buying one, or twenty? Send us the details and we’ll confirm price and delivery date on WhatsApp.</p>
+      <dl class="facts">
+        <div><dt>Deposit</dt><dd>30% to order from China</dd></div>
+        <div><dt>Warranty</dt><dd>From the maker, honoured in Lagos</dd></div>
+        <div><dt>Delivery</dt><dd>Lagos, Abuja and Kano</dd></div>
+      </dl>
+    </div>
+    <form class="panel" id="direct-form">
+      <label>Your name<input name="Name" required autocomplete="name"></label>
+      <label>WhatsApp number<input name="Phone" required type="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+      <div class="two-col">
+        <label>Model<select name="Model" id="direct-model"></select></label>
+        <label>How many<input name="Quantity" type="number" min="1" value="1" required></label>
+      </div>
+      <label>Deliver to<select name="City"><option>Lagos</option><option>Abuja</option><option>Kano</option></select></label>
+      <button class="btn btn-dark btn-block" type="submit">Send order on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <p>Electric vehicles for people who work on Nigerian roads.</p>
+        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Businesses</h4>
+          <a href="connect.html">Volta Connect</a>
+          <a href="direct.html">Volta Direct</a>
+          <a href="hire.html">Volta Hire</a>
+        </div>
+        <div>
+          <h4>Vehicles</h4>
+          <a href="index.html#vehicles">Electric okadas</a>
+          <a href="index.html#vehicles">Electric kekes</a>
+          <a href="index.html#vehicles">Cars</a>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <p>[Office address, Lagos]</p>
+          <p>[email@volta-ev.ng]</p>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="year"></span> Volta EV Nigeria</p>
+      <p>Prices in naira. Figures are estimates and can change.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

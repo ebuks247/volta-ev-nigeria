@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta Hire | Hire to own an electric okada or keke</title>
+<meta name="description" content="Pay a small deposit and a weekly amount. After 18 to 24 months the electric okada or keke is yours.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="hire">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo" aria-label="Volta home">
+      <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+      <span>volta</span>
+    </a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="index.html#vehicles">Vehicles</a>
+      <div class="has-menu">
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="dropdown" id="biz-menu">
+          <a class="drop-item" href="connect.html">
+            <span class="drop-icon drop-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Connect</b><small>We match EV sellers with fleets, unions and riders, for a fee the seller pays.</small></span>
+          </a>
+          <a class="drop-item" href="direct.html">
+            <span class="drop-icon drop-direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Direct</b><small>Factory-direct okadas and kekes, imported from China and sold for cash in Lagos.</small></span>
+          </a>
+          <a class="drop-item" href="hire.html" aria-current="page">
+            <span class="drop-icon drop-hire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Hire</b><small>Small deposit, weekly payments, and the vehicle is yours in 18 to 24 months.</small></span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#savings">Savings</a>
+      <a href="index.html#faq">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
+      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero hero-page hero-hire">
+  <div class="current" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker">Volta Hire</p>
+    <h1>Ride today. Own it in as little as 18 months.</h1>
+    <p class="hero-sub">Pay a small deposit, then a weekly amount that’s less than what you spend on petrol now. Battery swaps and servicing are included until the vehicle is yours.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn btn-lime">Apply to hire</a>
+      <a href="#plans" class="btn btn-ghost-light">See the plans</a>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="band band-first">
+  <div class="wrap">
+    <div class="head-row">
+      <h2>Two plans, no hidden charges</h2>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Okada plan</h3>
+        <p class="plan-price"><b>₦25,000</b> a week</p>
+        <ul class="ticklist">
+          <li>₦100,000 deposit</li>
+          <li>78 weeks, then the okada is yours</li>
+          <li>About 100 km per charge</li>
+          <li>Battery swaps at the Volta hub</li>
+          <li>Servicing and parts included</li>
+        </ul>
+        <a href="#apply" class="btn btn-dark btn-block" data-plan="Electric okada">Apply for an okada</a>
+      </article>
+      <article class="plan plan-keke">
+        <h3>Keke plan</h3>
+        <p class="plan-price"><b>₦35,000</b> a week</p>
+        <ul class="ticklist">
+          <li>₦250,000 deposit</li>
+          <li>104 weeks, then the keke is yours</li>
+          <li>Carries three passengers</li>
+          <li>Swappable battery pack</li>
+          <li>Servicing and parts included</li>
+        </ul>
+        <a href="#apply" class="btn btn-dark btn-block" data-plan="Electric keke">Apply for a keke</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Your week, before and after.</h2>
+      <p class="lede">Move the slider to the distance you ride in a normal day. The weekly hire payment is already counted.</p>
+      <p class="fine">Petrol at ₦112.50 per km and charging at ₦22.50 per km, from the Pi-CNG &amp; EV office estimate for a 200 km trip. Six working days a week.</p>
+    </div>
+    <div class="calc">
+      <div class="seg" role="group" aria-label="Choose a plan">
+        <button type="button" class="seg-btn is-on" data-plan="bike">Okada</button>
+        <button type="button" class="seg-btn" data-plan="keke">Keke</button>
+      </div>
+      <label class="calc-slider">
+        <span>Distance per day</span>
+        <output id="h-km-out">120 km</output>
+        <input type="range" id="h-km" min="20" max="250" step="10" value="120">
+      </label>
+      <div class="ledger">
+        <div><span>Petrol you stop buying</span><b id="h-petrol">₦81,000</b></div>
+        <div><span>Charging and swaps</span><b id="h-ev">−₦16,200</b></div>
+        <div><span>Weekly hire payment</span><b id="h-plan">−₦25,000</b></div>
+        <div class="ledger-total"><span>Extra money in your pocket</span><b id="h-left">₦39,800 a week</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split split-top">
+    <div class="split-copy">
+      <h2>What you need to apply</h2>
+      <ul class="ticklist big">
+        <li>A valid ID: NIN slip, voter’s card, driver’s licence or international passport</li>
+        <li>One guarantor with a valid ID and phone number</li>
+        <li>The deposit, paid by bank transfer</li>
+        <li>A rider’s permit for your state, if you carry passengers</li>
+      </ul>
+      <p class="fine">If you miss a payment, call us early and we’ll agree a plan. After repeated missed payments the vehicle is paused through GPS until you catch up.</p>
+    </div>
+    <form class="panel" id="hire-form">
+      <h3 id="apply">Apply to hire</h3>
+      <p class="muted">We reply on WhatsApp within one working day.</p>
+      <label>Full name<input name="Name" required autocomplete="name"></label>
+      <label>WhatsApp number<input name="Phone" required type="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+      <div class="two-col">
+        <label>Vehicle<select name="Vehicle" id="hire-vehicle"><option>Electric okada</option><option>Electric keke</option></select></label>
+        <label>City<select name="City"><option>Lagos</option><option>Abuja</option><option>Kano</option></select></label>
+      </div>
+      <label>What you use it for<select name="Work"><option>Carrying passengers</option><option>Deliveries and dispatch</option><option>Market goods</option><option>Something else</option></select></label>
+      <label>Do you have a guarantor?<select name="Guarantor"><option>Yes</option><option>Not yet</option></select></label>
+      <button class="btn btn-dark btn-block" type="submit">Send application on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <p>Electric vehicles for people who work on Nigerian roads.</p>
+        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Businesses</h4>
+          <a href="connect.html">Volta Connect</a>
+          <a href="direct.html">Volta Direct</a>
+          <a href="hire.html">Volta Hire</a>
+        </div>
+        <div>
+          <h4>Vehicles</h4>
+          <a href="index.html#vehicles">Electric okadas</a>
+          <a href="index.html#vehicles">Electric kekes</a>
+          <a href="index.html#vehicles">Cars</a>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <p>[Office address, Lagos]</p>
+          <p>[email@volta-ev.ng]</p>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="year"></span> Volta EV Nigeria</p>
+      <p>Prices in naira. Figures are estimates and can change.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

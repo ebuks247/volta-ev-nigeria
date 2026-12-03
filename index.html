@@ -8,27 +8,42 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="logo" aria-label="Volta home">
+    <a href="index.html" class="logo" aria-label="Volta home">
       <img src="assets/logo-mark.svg" alt="" width="32" height="32">
       <span>volta</span>
     </a>
     <nav class="links" id="menu" aria-label="Main">
-      <a href="#vehicles">Vehicles</a>
-      <a href="#savings">Savings</a>
-      <a href="#hire">Hire to own</a>
-      <a href="#fleets">For fleets</a>
-      <a href="#faq">Help</a>
+      <a href="index.html#vehicles">Vehicles</a>
+      <div class="has-menu">
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="dropdown" id="biz-menu">
+          <a class="drop-item" href="connect.html">
+            <span class="drop-icon drop-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Connect</b><small>We match EV sellers with fleets, unions and riders, for a fee the seller pays.</small></span>
+          </a>
+          <a class="drop-item" href="direct.html">
+            <span class="drop-icon drop-direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Direct</b><small>Factory-direct okadas and kekes, imported from China and sold for cash in Lagos.</small></span>
+          </a>
+          <a class="drop-item" href="hire.html">
+            <span class="drop-icon drop-hire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Hire</b><small>Small deposit, weekly payments, and the vehicle is yours in 18 to 24 months.</small></span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#savings">Savings</a>
+      <a href="index.html#faq">Help</a>
     </nav>
     <div class="nav-actions">
-      <a href="#fleets" class="link-quiet">Bulk orders</a>
-      <a href="#hire" class="btn btn-dark">Apply to hire</a>
+      <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
+      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
     </div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
@@ -173,38 +188,35 @@
   </div>
 </section>
 
-<!-- Hire to own -->
-<section id="hire" class="band band-tint">
-  <div class="wrap split">
-    <div class="split-copy">
-      <h2>Hire to own, in three steps.</h2>
-      <ol class="steps">
-        <li>
-          <h3>Apply in five minutes</h3>
-          <p>Tell us who you are and what you drive. Bring a valid ID and one guarantor.</p>
-        </li>
-        <li>
-          <h3>Pay a small deposit</h3>
-          <p>₦100,000 for an okada or ₦250,000 for a keke. You ride away the same week.</p>
-        </li>
-        <li>
-          <h3>Pay weekly, then it’s yours</h3>
-          <p>₦25,000 a week for 78 weeks, or ₦35,000 a week for 104 weeks on a keke. Battery swaps and servicing included at our hub.</p>
-        </li>
-      </ol>
-    </div>
-    <form class="panel" id="hire-form">
-      <h3>Apply to hire</h3>
-      <p class="muted">We reply on WhatsApp within one working day.</p>
-      <label>Full name<input name="Name" required autocomplete="name"></label>
-      <label>WhatsApp number<input name="Phone" required type="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
-      <div class="two-col">
-        <label>Vehicle<select name="Vehicle"><option>Electric okada</option><option>Electric keke</option></select></label>
-        <label>City<select name="City"><option>Lagos</option><option>Abuja</option><option>Kano</option></select></label>
+<!-- The three Volta businesses -->
+<section id="businesses" class="band band-tint">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2>One company, three ways to work with us.</h2>
+        <p class="lede">Pick the one that fits you. Each has its own team and its own page.</p>
       </div>
-      <label>What you use it for<select name="Work"><option>Carrying passengers</option><option>Deliveries and dispatch</option><option>Market goods</option><option>Something else</option></select></label>
-      <button class="btn btn-dark btn-block" type="submit">Send application on WhatsApp</button>
-    </form>
+    </div>
+    <div class="biz-grid">
+      <a class="biz biz-connect" href="connect.html">
+        <span class="biz-name">Volta Connect</span>
+        <h3>You need vehicles. Someone is selling them. We bring you together.</h3>
+        <p>For fleets, unions and logistics firms buying in bulk, and for dealers who want more buyers. The seller pays our fee.</p>
+        <span class="biz-link">See Volta Connect</span>
+      </a>
+      <a class="biz biz-direct" href="direct.html">
+        <span class="biz-name">Volta Direct</span>
+        <h3>Okadas and kekes bought straight from the factory, sold in Lagos.</h3>
+        <p>No middle traders. We inspect in China, ship, clear and register, then sell to you for cash.</p>
+        <span class="biz-link">See Volta Direct</span>
+      </a>
+      <a class="biz biz-hire" href="hire.html">
+        <span class="biz-name">Volta Hire</span>
+        <h3>Small deposit, weekly payments, then the vehicle is yours.</h3>
+        <p>From ₦25,000 a week for an okada. Battery swaps and servicing included while you pay.</p>
+        <span class="biz-link">See Volta Hire</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -214,6 +226,7 @@
     <div class="split-copy">
       <h2>Running ten vehicles or a thousand?</h2>
       <p class="lede">Logistics companies, transport unions and ride-hailing fleets buy through our deal desk. We source from trusted makers in China and dealers in Nigeria, check every unit before it ships, and handle clearing and registration.</p>
+      <p class="more"><a href="connect.html">How Volta Connect works</a></p>
       <dl class="facts">
         <div><dt>Bulk pricing</dt><dd>From 10 units</dd></div>
         <div><dt>Delivery to Lagos</dt><dd>About 5 weeks from order</dd></div>
@@ -284,22 +297,22 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#top" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
         <p>Electric vehicles for people who work on Nigerian roads.</p>
-        <a class="btn btn-lime btn-small" id="wa-link" href="#">Chat on WhatsApp</a>
+        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
-          <h4>Vehicles</h4>
-          <a href="#vehicles">Electric okadas</a>
-          <a href="#vehicles">Electric kekes</a>
-          <a href="#vehicles">Cars</a>
+          <h4>Businesses</h4>
+          <a href="connect.html">Volta Connect</a>
+          <a href="direct.html">Volta Direct</a>
+          <a href="hire.html">Volta Hire</a>
         </div>
         <div>
-          <h4>Ways to pay</h4>
-          <a href="#hire">Hire to own</a>
-          <a href="#vehicles">Buy for cash</a>
-          <a href="#fleets">Bulk orders</a>
+          <h4>Vehicles</h4>
+          <a href="index.html#vehicles">Electric okadas</a>
+          <a href="index.html#vehicles">Electric kekes</a>
+          <a href="index.html#vehicles">Cars</a>
         </div>
         <div>
           <h4>Visit us</h4>
@@ -309,7 +322,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© <span id="year"></span> Volta EV Nigeria</p>
+      <p>© <span class="year"></span> Volta EV Nigeria</p>
       <p>Prices in naira. Figures are estimates and can change.</p>
     </div>
   </div>
