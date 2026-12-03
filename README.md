@@ -30,4 +30,4 @@ Address and email are in `index.html`. Search for `[Office address` and `[email`
 
 ## Photo credits
 
-Vehicle photos are from Unsplash and free to use under the Unsplash License: Ather Energy, Om Kamath, Anisa Gauri, Surya Teja, Benjamin Brunner and Bestami Sarıkaya.
+Vehicle photos are from Unsplash and free to use under the Unsplash License: including Ather Energy, Om Kamath, Anisa Gauri, Zoshua Colah and Benjamin Brunner.
