@@ -629,41 +629,44 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .listings-shop .listing-foot { flex-wrap: wrap; row-gap: 10px; }
 .filters .v-scale { margin-top: 10px; }
 
-
-/* ---------- Volta vehicle card (overrides the base card) ---------- */
-.listing { padding: 8px; gap: 0; background: var(--white); }
-.listing-art { aspect-ratio: 16 / 11; }
-.listing-art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, rgba(10,20,30,.35)); pointer-events: none; }
-.listing-hire { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px 0 8px; border-radius: var(--pill); background: var(--lime); color: #16191C; font-size: 12px; font-weight: 600; }
-.listing-hire svg { width: 13px; height: 13px; fill: #16191C; }
-.listing-tag { z-index: 1; }
-.listing-body { flex: 1; padding: 16px 10px 16px; }
-.listing-body h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
-.listing-chips { flex-wrap: wrap; margin-top: 10px; }
-.listing-chips li { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; background: #EAF5EE; color: #0A6443; font-size: 12.5px; padding: 5px 10px; }
-.listing-dock { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 14px 18px; border-radius: var(--r-in); background: #16191C; background-image: radial-gradient(120% 140% at 100% 0%, rgba(215,246,74,.10), transparent 55%); }
-.listing-dock .listing-price { display: grid; gap: 2px; min-width: 0; }
-.listing-dock .listing-price b { color: var(--white); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-.listing-dock .listing-price span { color: #9AA6B2; font-size: 12.5px; white-space: nowrap; }
-.listing-dock .listing-price span b { color: var(--lime); font-size: inherit; font-weight: 600; letter-spacing: 0; }
-.listing-dock .ask { background: var(--lime); color: #16191C; height: 38px; padding: 0 16px 0 13px; font-weight: 600; }
-.listing-dock .ask svg { fill: #16191C; }
-.listing-dock .ask:hover { background: var(--white); }
-.listing:hover { border-color: #CFE7D7; }
-.listings-shop .listing-dock .listing-price b { font-size: 17px; }
-.listings-shop .listing-foot { display: none; }
-@media (min-width: 1101px) { .listings[data-show="cash"] .listing-dock .listing-price b { font-size: 16px; } .listings[data-show="cash"] .listing-dock { padding-left: 14px; } }
+/* ---------- Clean-up: vehicle cards ---------- */
+.listing { container-type: inline-size; }
 .listing-art { flex: none; }
 .listing-art .photo { position: absolute; inset: 0; }
-
-/* Cards adapt to their own width */
-.listing { container-type: inline-size; }
-.listing-dock .listing-price span { overflow: hidden; text-overflow: ellipsis; }
+.listing-body { padding: 14px 8px 6px; }
+.listing-body h3 { font-size: 16.5px; font-weight: 500; letter-spacing: -0.01em; }
+.listing-chips { gap: 6px; margin-top: 8px; }
+.listing-chips li { border: 0; background: #F1F4F7; color: var(--ink-2); font-size: 12px; padding: 4px 10px; }
+.listing-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 16px; align-items: center; }
+.listing-body { display: flex; flex-direction: column; }
+.listing-body .listing-foot { margin-top: auto; }
+.listing-chips { margin-bottom: 16px; }
+.listing-price b { font-size: 18px; white-space: nowrap; }
+.listing-price span { font-size: 12.5px; }
+.ask { height: 36px; padding: 0 14px 0 11px; font-size: 13.5px; }
+.listing:hover { transform: none; box-shadow: 0 12px 32px -16px rgba(10,37,64,.22); border-color: var(--line-2); }
 @container (max-width: 290px) {
-  .listing-dock { padding: 12px 12px 12px 14px; }
-  .listing-dock .listing-price b { font-size: 16px; }
-  .listing-dock .ask { width: 40px; height: 40px; padding: 0; justify-content: center; }
-  .listing-dock .ask span { display: none; }
-  .listing-dock .ask svg { width: 17px; height: 17px; }
-  .listing-chips li { font-size: 12px; padding: 4px 9px; }
+  .listing-price b { font-size: 16.5px; }
+  .ask { width: 36px; padding: 0; justify-content: center; }
+  .ask span { display: none; }
 }
+
+/* ---------- Clean-up: filter panel ---------- */
+.filters { padding: 24px 22px 26px; gap: 0; box-shadow: none; }
+.filters-head { margin-bottom: 16px; }
+.filters-head h2 { font-size: 17px; }
+.link-btn { color: var(--ink-3); font-weight: 500; }
+.link-btn:hover { color: var(--ink); text-decoration: none; }
+.search-field { margin-bottom: 4px; }
+.search-field input { height: 40px; background: var(--white); border-color: var(--line); font-size: 14.5px; }
+.fgroup { border-top: 0; padding: 22px 0 0; }
+.fgroup legend { font-size: 12.5px; font-weight: 500; color: var(--ink-3); margin-bottom: 8px; }
+.fgroup legend output { color: var(--ink); }
+.check { padding: 6px 6px; font-size: 14.5px; gap: 10px; }
+.check:hover { background: none; }
+.check:hover .box { border-color: var(--ink-3); }
+.check .box { width: 18px; height: 18px; border-radius: 6px; border-color: #C9D3DD; }
+.check em { background: none; padding: 0; min-width: 0; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.seg-full { margin-bottom: 0; }
+.seg-full span { font-size: 13px; }
+.filters .v-scale { margin-bottom: 0; }
