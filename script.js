@@ -139,10 +139,19 @@ function setOdo(el, text) {
   rebuilt ? requestAnimationFrame(() => requestAnimationFrame(roll)) : roll();
 }
 
+// The cartoon cash beside a total does a little hop when the total changes
+function cashHop(el) {
+  const art = el && el.parentElement.querySelector(".cash-art");
+  if (!art) return;
+  art.classList.remove("hop");
+  void art.getBoundingClientRect();
+  art.classList.add("hop");
+}
+
 // Slider fill: how far along the track the thumb is
 function setFill(input) {
-  const p = (input.value - input.min) / (input.max - input.min) * 100;
-  input.style.setProperty("--p", p + "%");
+  const f = (input.value - input.min) / (input.max - input.min);
+  input.parentElement.style.setProperty("--f", f);
 }
 
 // ===== Savings calculator (home) =====
@@ -155,6 +164,7 @@ function updateSavings() {
   setOdo($("#petrol-week"), naira(petrol));
   setOdo($("#ev-week"), naira(ev));
   setOdo($("#saving-week"), naira(petrol - ev) + " a week");
+  cashHop($("#saving-week"));
   $("#m-petrol").style.width = "100%";
   $("#m-ev").style.width = (ev / petrol * 100) + "%";
 }
@@ -174,6 +184,7 @@ function updateHire() {
   setOdo($("#h-petrol"), naira(petrol));
   setOdo($("#h-ev"), "−" + naira(ev));
   setOdo($("#h-plan"), "−" + naira(plan));
+  cashHop($("#h-left"));
   setOdo($("#h-left"), left >= 0 ? naira(left) + " a week" : "−" + naira(-left) + " a week");
 }
 if ($("#h-km")) {
