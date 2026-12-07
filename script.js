@@ -76,24 +76,27 @@ const whatsapp = (text) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encod
 
 // ===== Vehicle cards =====
 const cashText = (v) => (v.price ? naira(v.price) : "Price on request");
+const BOLT_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>';
 const ASK_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg>';
 
 function cardHTML(v, cashOnly) {
-  const sub = v.weekly && !cashOnly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
+  const hire = v.weekly && !cashOnly;
+  const sub = hire ? `or <b>${naira(v.weekly)}</b>/week` : v.price ? "Cash price" : "We quote on request";
   return `
     <article class="listing">
       <div class="listing-art">
         ${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}
         <span class="listing-tag is-${v.status}"><i></i>${STATUS_TAG[v.status]}</span>
+        ${hire ? `<span class="listing-hire">${BOLT_ICON}Hire to own</span>` : ""}
       </div>
       <div class="listing-body">
         <h3>${v.name}</h3>
         <ul class="listing-chips">${v.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
-        <div class="listing-foot">
-          <div class="listing-price"><b>${cashText(v)}</b><span>${sub}</span></div>
-          <a class="ask" target="_blank" rel="noopener" aria-label="Ask about the ${v.name} on WhatsApp"
-             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">${ASK_ICON}Ask</a>
-        </div>
+      </div>
+      <div class="listing-dock">
+        <div class="listing-price"><b>${cashText(v)}</b><span>${sub}</span></div>
+        <a class="ask" target="_blank" rel="noopener" aria-label="Ask about the ${v.name} on WhatsApp"
+           href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">${ASK_ICON}<span>Ask</span></a>
       </div>
     </article>`;
 }

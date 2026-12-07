@@ -176,7 +176,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .proof span { font-size: 14.5px; color: var(--ink-3); max-width: 24em; }
 
 /* ---------- Shop by type ---------- */
-.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .type { position: relative; display: flex; flex-direction: column; text-align: left; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; cursor: pointer; overflow: hidden; transition: box-shadow .2s, border-color .2s; }
 .type:hover { border-color: var(--line-2); box-shadow: var(--shadow-lift); }
 .type-text { display: grid; gap: 2px; padding: 14px 12px 16px; }
@@ -196,7 +196,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .chip { background: none; border: 0; border-radius: var(--pill); padding: 7px 14px; font-size: 14px; font-weight: 500; color: var(--ink-3); cursor: pointer; }
 .chip:hover { color: var(--ink); }
 .chip.is-on { background: var(--white); color: var(--ink); box-shadow: 0 1px 2px rgba(10,37,64,.12); }
-.listings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .listing { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; transition: box-shadow .25s, transform .25s; }
 .listing:hover { box-shadow: 0 18px 40px -18px rgba(10,37,64,.28); transform: translateY(-2px); }
 .listing-art { position: relative; aspect-ratio: 4 / 3; background: #E3EAF0; border-radius: var(--r-in); overflow: hidden; }
@@ -221,7 +221,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .empty { grid-column: 1 / -1; padding: 56px; border: 1px dashed var(--line-2); border-radius: var(--r); text-align: center; background: var(--white); }
 .empty .muted { margin-top: 6px; }
 @media (min-width: 1101px) {
-  .listings[data-show="cash"] { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .listings[data-show="cash"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .listings[data-show="cash"] .listing-price b { font-size: 18px; }
 }
 
@@ -462,7 +462,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
   .shot { max-width: 560px; }
   .finder-fields { grid-template-columns: 1fr 1fr 1fr; }
   .finder-fields .btn { grid-column: 1 / -1; height: 46px; margin: 0 10px 10px; }
-  .listings { grid-template-columns: 1fr 1fr; }
+  .listings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .types { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
   .biz-grid { grid-template-columns: 1fr; }
   .who { grid-template-columns: 1fr; }
@@ -593,7 +593,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .pill-x span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--tint); font-size: 14px; line-height: 1; color: var(--ink-3); }
 .pill-x:hover { border-color: var(--ink); }
 .pill-x:hover span { background: var(--ink); color: var(--white); }
-.listings-shop { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.listings-shop { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .listings-shop .empty .btn { margin-top: 18px; }
 
 /* Pages */
@@ -606,7 +606,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .pg:disabled { opacity: .4; cursor: default; }
 
 @media (max-width: 1100px) {
-  .listings-shop { grid-template-columns: repeat(2, 1fr); }
+  .listings-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .shop { grid-template-columns: 1fr; }
@@ -628,3 +628,42 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .listings-shop .listing-price b { font-size: 18px; white-space: nowrap; }
 .listings-shop .listing-foot { flex-wrap: wrap; row-gap: 10px; }
 .filters .v-scale { margin-top: 10px; }
+
+
+/* ---------- Volta vehicle card (overrides the base card) ---------- */
+.listing { padding: 8px; gap: 0; background: var(--white); }
+.listing-art { aspect-ratio: 16 / 11; }
+.listing-art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, rgba(10,20,30,.35)); pointer-events: none; }
+.listing-hire { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px 0 8px; border-radius: var(--pill); background: var(--lime); color: #16191C; font-size: 12px; font-weight: 600; }
+.listing-hire svg { width: 13px; height: 13px; fill: #16191C; }
+.listing-tag { z-index: 1; }
+.listing-body { flex: 1; padding: 16px 10px 16px; }
+.listing-body h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.listing-chips { flex-wrap: wrap; margin-top: 10px; }
+.listing-chips li { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; background: #EAF5EE; color: #0A6443; font-size: 12.5px; padding: 5px 10px; }
+.listing-dock { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 14px 18px; border-radius: var(--r-in); background: #16191C; background-image: radial-gradient(120% 140% at 100% 0%, rgba(215,246,74,.10), transparent 55%); }
+.listing-dock .listing-price { display: grid; gap: 2px; min-width: 0; }
+.listing-dock .listing-price b { color: var(--white); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.listing-dock .listing-price span { color: #9AA6B2; font-size: 12.5px; white-space: nowrap; }
+.listing-dock .listing-price span b { color: var(--lime); font-size: inherit; font-weight: 600; letter-spacing: 0; }
+.listing-dock .ask { background: var(--lime); color: #16191C; height: 38px; padding: 0 16px 0 13px; font-weight: 600; }
+.listing-dock .ask svg { fill: #16191C; }
+.listing-dock .ask:hover { background: var(--white); }
+.listing:hover { border-color: #CFE7D7; }
+.listings-shop .listing-dock .listing-price b { font-size: 17px; }
+.listings-shop .listing-foot { display: none; }
+@media (min-width: 1101px) { .listings[data-show="cash"] .listing-dock .listing-price b { font-size: 16px; } .listings[data-show="cash"] .listing-dock { padding-left: 14px; } }
+.listing-art { flex: none; }
+.listing-art .photo { position: absolute; inset: 0; }
+
+/* Cards adapt to their own width */
+.listing { container-type: inline-size; }
+.listing-dock .listing-price span { overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 290px) {
+  .listing-dock { padding: 12px 12px 12px 14px; }
+  .listing-dock .listing-price b { font-size: 16px; }
+  .listing-dock .ask { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .listing-dock .ask span { display: none; }
+  .listing-dock .ask svg { width: 17px; height: 17px; }
+  .listing-chips li { font-size: 12px; padding: 4px 9px; }
+}
