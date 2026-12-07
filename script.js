@@ -161,8 +161,8 @@ function updateSavings() {
   const ev = km * EV_PER_KM * WORK_DAYS;
   setFill($("#km"));
   setOdo($("#km-out"), km + " km");
-  setOdo($("#petrol-week"), naira(petrol));
-  setOdo($("#ev-week"), naira(ev));
+  $("#petrol-week").textContent = naira(petrol);
+  $("#ev-week").textContent = naira(ev);
   setOdo($("#saving-week"), naira(petrol - ev) + " a week");
   cashHop($("#saving-week"));
   $("#m-petrol").style.width = "100%";
@@ -181,8 +181,8 @@ function updateHire() {
   const left = petrol - ev - plan;
   setFill($("#h-km"));
   setOdo($("#h-km-out"), km + " km");
-  setOdo($("#h-petrol"), naira(petrol));
-  setOdo($("#h-ev"), "−" + naira(ev));
+  $("#h-petrol").textContent = naira(petrol);
+  $("#h-ev").textContent = "−" + naira(ev);
   setOdo($("#h-plan"), "−" + naira(plan));
   cashHop($("#h-left"));
   setOdo($("#h-left"), left >= 0 ? naira(left) + " a week" : "−" + naira(-left) + " a week");

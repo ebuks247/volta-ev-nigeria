@@ -227,19 +227,19 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 
 /* Volta slider: a segmented charge bar that breaks around the Volta mark */
 .v-rail { grid-column: 1 / -1; position: relative; display: block; height: 36px; --f: .435; --edge: calc(18px + (100% - 36px) * var(--f)); }
-.v-seg { position: absolute; left: 0; right: 0; top: 50%; height: 12px; transform: translateY(-50%);
-  background: linear-gradient(90deg, #16191C 0, #16191C calc(var(--edge) - 22px), transparent calc(var(--edge) - 22px), transparent calc(var(--edge) + 22px), #D5DDE6 calc(var(--edge) + 22px));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12'%3E%3Crect width='5' height='12' rx='1.6'/%3E%3C/svg%3E") left center / 9px 12px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12'%3E%3Crect width='5' height='12' rx='1.6'/%3E%3C/svg%3E") left center / 9px 12px repeat-x; }
+.v-seg { position: absolute; left: 0; right: 0; top: 50%; height: 14px; transform: translateY(-50%);
+  background: linear-gradient(90deg, #A9E2B8 0, #0B6E48 var(--edge), #DCE3EA var(--edge));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14'%3E%3Crect width='8' height='14' rx='2.5'/%3E%3C/svg%3E") left center / 15px 14px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14'%3E%3Crect width='8' height='14' rx='2.5'/%3E%3C/svg%3E") left center / 15px 14px repeat-x; }
 .v-range { position: relative; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 36px; margin: 0; background: transparent; cursor: pointer; }
 .v-range:focus-visible { outline: none; }
 .v-range::-webkit-slider-runnable-track { height: 36px; background: transparent; border: 0; }
 .v-range::-moz-range-track { height: 36px; background: transparent; border: 0; }
 .v-range::-moz-range-progress { background: transparent; }
-.v-range::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border: 0; border-radius: 11px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 6px 14px -4px rgba(10,37,64,.45); transition: transform .15s; }
-.v-range::-moz-range-thumb { width: 36px; height: 36px; border: 0; border-radius: 11px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 6px 14px -4px rgba(10,37,64,.45); }
+.v-range::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border: 0; border-radius: 11px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 0 0 10px var(--white), 0 6px 14px -4px rgba(10,37,64,.45); transition: transform .15s; }
+.v-range::-moz-range-thumb { width: 36px; height: 36px; border: 0; border-radius: 11px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 0 0 10px var(--white), 0 6px 14px -4px rgba(10,37,64,.45); }
 .v-range:active::-webkit-slider-thumb { transform: scale(1.06); }
-.v-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime); }
-.v-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime); }
+.v-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime), 0 0 0 10px var(--white); }
+.v-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime), 0 0 0 10px var(--white); }
 .v-scale { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -4px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
 
 /* Odometer digits */
