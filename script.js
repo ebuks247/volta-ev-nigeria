@@ -78,21 +78,31 @@ const whatsapp = (text) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encod
 const cashText = (v) => (v.price ? naira(v.price) : "Price on request");
 const ASK_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg>';
 
+const KIND = { bike: "Electric okada", keke: "Electric keke", car: "Car" };
+const PIN_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5s5.5-5.2 5.5-9.3A5.5 5.5 0 0 0 4.5 8.2c0 4.1 5.5 9.3 5.5 9.3z"/><circle cx="10" cy="8.2" r="2"/></svg>';
+const CHIP_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>';
+
 function cardHTML(v, cashOnly) {
   const sub = v.weekly && !cashOnly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
+  const [badge, place] = STATUS_TAG[v.status].split(", ");
   return `
     <article class="listing">
       <div class="listing-art">
         ${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}
-        <span class="listing-tag is-${v.status}"><i></i>${STATUS_TAG[v.status]}</span>
+        <div class="listing-badges">
+          <span class="badge is-${v.status}">${badge}</span>
+          ${v.weekly && !cashOnly ? `<span class="badge is-dark">Hire to own</span>` : ""}
+        </div>
+        ${place ? `<span class="listing-place">${PIN_ICON}${place}</span>` : ""}
       </div>
       <div class="listing-body">
+        <p class="listing-kind">${KIND[v.type]}</p>
         <h3>${v.name}</h3>
-        <ul class="listing-chips">${v.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
+        <ul class="listing-chips">${v.chips.map((c) => `<li>${CHIP_ICON}${c}</li>`).join("")}</ul>
         <div class="listing-foot">
           <div class="listing-price"><b>${cashText(v)}</b><span>${sub}</span></div>
           <a class="ask" target="_blank" rel="noopener" aria-label="Ask about the ${v.name} on WhatsApp"
-             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">${ASK_ICON}<span>Ask</span></a>
+             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">Ask</a>
         </div>
       </div>
     </article>`;
@@ -201,10 +211,17 @@ if (shopGrid) {
     $("#budget-out").textContent = f.budget < BUDGET_ANY ? naira(f.budget) : "Any amount";
 
     // Count
-    $("#shop-count").textContent = list.length
-      ? (pages > 1 ? `Showing ${start + 1}–${start + shown.length} of ${list.length} vehicles` : `${list.length} ${list.length === 1 ? "vehicle" : "vehicles"}`)
-      : "No vehicles";
+    $("#shop-total").textContent = list.length;
+    $("#shop-count").textContent = (list.length === 1 ? "vehicle" : "vehicles") +
+      (pages > 1 ? `, showing ${start + 1}–${start + shown.length}` : "");
     $("#apply-filters").textContent = `Show ${list.length} ${list.length === 1 ? "vehicle" : "vehicles"}`;
+
+    // "All" pills and the applied count in the dark header
+    $$("[data-all]").forEach((b) => b.classList.toggle("is-on", !f[b.dataset.all].length));
+    const applied = (f.q ? 1 : 0) + f.type.length + f.status.length + (f.pay !== "any" ? 1 : 0) + (f.budget < BUDGET_ANY ? 1 : 0);
+    $("#filters-state").textContent = applied ? `${applied} applied` : "None applied";
+    $("#clear-filters").hidden = !applied;
+    $("#filters-state").hidden = !!applied;
 
     // Active filter pills
     const pills = [];
@@ -254,6 +271,12 @@ if (shopGrid) {
     render();
   }
   $("#clear-filters").addEventListener("click", clearAll);
+  $$("[data-all]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.all;
+    f[k] = [];
+    $$(`input[name="${k}"]`).forEach((i) => (i.checked = false));
+    update();
+  }));
   shopGrid.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) clearAll(); });
 
   $("#active-filters").addEventListener("click", (e) => {

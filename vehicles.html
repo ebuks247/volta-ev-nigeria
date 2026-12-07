@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612072052">
+<link rel="stylesheet" href="styles.css?v=202612072109">
 </head>
 <body data-page="vehicles">
 
@@ -66,58 +66,69 @@
 
     <aside class="filters" id="filters" aria-label="Filters">
       <div class="filters-head">
+        <span class="filters-mark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg></span>
         <h2>Filters</h2>
-        <button type="button" class="link-btn" id="clear-filters">Clear all</button>
+        <span class="filters-state" id="filters-state">None applied</span>
+        <button type="button" class="link-btn" id="clear-filters" hidden>Clear all</button>
         <button type="button" class="filters-close" id="close-filters" aria-label="Close filters">×</button>
       </div>
 
-      <label class="search-field">
-        <span class="sr">Search vehicles</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
-        <input type="search" id="q" placeholder="Search by name">
-      </label>
+      <div class="fsec">
+        <label class="search-field">
+          <span class="sr">Search vehicles</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+          <input type="search" id="q" placeholder="Search by name">
+        </label>
+      </div>
 
-      <fieldset class="fgroup">
+      <fieldset class="fsec">
         <legend>Vehicle type</legend>
-        <label class="check"><input type="checkbox" name="type" value="bike"><span class="box"></span>Okada<em data-count="type:bike"></em></label>
-        <label class="check"><input type="checkbox" name="type" value="keke"><span class="box"></span>Keke<em data-count="type:keke"></em></label>
-        <label class="check"><input type="checkbox" name="type" value="car"><span class="box"></span>Car<em data-count="type:car"></em></label>
-      </fieldset>
-
-      <fieldset class="fgroup">
-        <legend>Availability</legend>
-        <label class="check"><input type="checkbox" name="status" value="in"><span class="box"></span><i class="dot is-in"></i>In stock<em data-count="status:in"></em></label>
-        <label class="check"><input type="checkbox" name="status" value="soon"><span class="box"></span><i class="dot is-soon"></i>Arriving soon<em data-count="status:soon"></em></label>
-        <label class="check"><input type="checkbox" name="status" value="order"><span class="box"></span><i class="dot is-order"></i>Sourced to order<em data-count="status:order"></em></label>
-      </fieldset>
-
-      <fieldset class="fgroup">
-        <legend>How you pay</legend>
-        <div class="seg seg-full" role="radiogroup">
-          <label><input type="radio" name="pay" value="any" checked><span>Any</span></label>
-          <label><input type="radio" name="pay" value="hire"><span>Hire to own</span></label>
-          <label><input type="radio" name="pay" value="cash"><span>Cash</span></label>
+        <div class="fpills">
+          <button type="button" class="fpill fpill-all" data-all="type"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>All</button>
+          <label class="fpill"><input type="checkbox" name="type" value="bike"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Okada<em data-count="type:bike"></em></span></label>
+          <label class="fpill"><input type="checkbox" name="type" value="keke"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Keke<em data-count="type:keke"></em></span></label>
+          <label class="fpill"><input type="checkbox" name="type" value="car"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Car<em data-count="type:car"></em></span></label>
         </div>
       </fieldset>
 
-      <fieldset class="fgroup">
-        <legend>Weekly payment, up to <output id="budget-out">Any amount</output></legend>
+      <fieldset class="fsec">
+        <legend>Availability</legend>
+        <div class="fpills">
+          <button type="button" class="fpill fpill-all" data-all="status"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>All</button>
+          <label class="fpill"><input type="checkbox" name="status" value="in"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg><i class="dot is-in"></i>In stock<em data-count="status:in"></em></span></label>
+          <label class="fpill"><input type="checkbox" name="status" value="soon"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg><i class="dot is-soon"></i>Arriving soon<em data-count="status:soon"></em></span></label>
+          <label class="fpill"><input type="checkbox" name="status" value="order"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg><i class="dot is-order"></i>Sourced to order<em data-count="status:order"></em></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fsec">
+        <legend>How you pay</legend>
+        <div class="fpills" role="radiogroup">
+          <label class="fpill"><input type="radio" name="pay" value="any" checked><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Any</span></label>
+          <label class="fpill"><input type="radio" name="pay" value="hire"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Hire to own</span></label>
+          <label class="fpill"><input type="radio" name="pay" value="cash"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/></svg>Cash</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fsec">
+        <legend>Weekly payment</legend>
+        <div class="frow"><span>Up to</span><output id="budget-out">Any amount</output></div>
         <span class="v-rail"><span class="v-seg" aria-hidden="true"></span><input type="range" class="v-range" id="budget" min="20000" max="42000" step="2000" value="42000" aria-label="Maximum weekly payment"></span>
         <span class="v-scale" aria-hidden="true"><span>₦20,000</span><span>Any</span></span>
       </fieldset>
 
-      <button type="button" class="btn btn-primary btn-block filters-apply" id="apply-filters">Show vehicles</button>
+      <div class="fsec fsec-apply"><button type="button" class="btn btn-primary btn-block filters-apply" id="apply-filters">Show vehicles</button></div>
     </aside>
 
     <div class="results">
       <div class="results-bar">
-        <p class="results-count" id="shop-count">12 vehicles</p>
+        <p class="results-count"><b class="count-badge" id="shop-total">12</b><span id="shop-count">vehicles</span></p>
         <div class="results-tools">
           <button type="button" class="btn btn-outline btn-small filters-open" id="open-filters">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>Filters
           </button>
           <label class="sort">
-            <span class="sr">Sort by</span>
+            <span class="sort-label">Sort</span>
             <select id="sort">
               <option value="rec">Recommended</option>
               <option value="price-asc">Price: low to high</option>
@@ -173,6 +184,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612072052"></script>
+<script src="script.js?v=202612072109"></script>
 </body>
 </html>
