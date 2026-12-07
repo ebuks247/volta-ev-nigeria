@@ -47,7 +47,7 @@ const PHOTOS = {
   suv:       { id: "1711921127509-ad697497c7f3", focus: "40% 60%", flip: false, alt: "Silver electric SUV on a gravel road" },
   saloon:    { id: "1657180220872-3cb760683349", focus: "50% 65%", flip: false, alt: "White hybrid crossover parked on a road" },
   okadaLite: { id: "1648204834832-78e68052c04f", focus: "50% 60%", flip: true,  alt: "Black electric scooter parked on a road" },
-  okadaMax:  { id: "1519750292352-c9fc17322ed7", focus: "50% 45%", flip: true,  alt: "Red scooter parked by the roadside" },
+  okadaMax:  { id: "1607088797610-020db7a14cd5", focus: "50% 60%", flip: false, alt: "Orange and black electric motorcycle on a road" },
   kekePlus:  { id: "1776283925399-4fa4e2b3564d", focus: "50% 60%", flip: false, alt: "Red keke parked on a street" },
   hatch:     { id: "1656199133291-8bd65cc1369f", focus: "50% 60%", flip: false, alt: "Silver electric hatchback parked on a street" },
   evSaloon:  { id: "1786013555557-44cb0269da7f", focus: "55% 60%", flip: false, alt: "Blue electric saloon parked in a field" },
