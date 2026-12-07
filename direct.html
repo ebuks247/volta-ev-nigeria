@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612030138">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=202612071603">
 </head>
 <body data-page="direct">
 
@@ -43,7 +43,7 @@
     </nav>
     <div class="nav-actions">
       <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
-      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
+      <a href="hire.html#apply" class="btn btn-primary btn-small">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
     </div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
@@ -53,23 +53,33 @@
 
 <main id="top">
 
-<section class="hero hero-page hero-direct">
-  <div class="current" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <p class="kicker">Volta Direct</p>
-    <h1>Electric okadas and kekes, straight from the factory to Lagos.</h1>
-    <p class="hero-sub">We buy from trusted makers in China, check every unit before it ships, and sell to you for cash. No layers of traders, so you pay closer to the factory price.</p>
-    <div class="hero-ctas">
-      <a href="#models" class="btn btn-lime">See models and prices</a>
-      <a href="#order" class="btn btn-ghost-light">Place an order</a>
+<section class="hero hero-page" data-biz="direct">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><i class="biz-dot"></i>Volta Direct</p>
+      <h1>Electric okadas and kekes, straight from the factory to Lagos.</h1>
+      <p class="hero-sub">We buy from trusted makers in China, check every unit before it ships, and sell to you for cash. No layers of traders, so you pay closer to the factory price.</p>
+      <div class="hero-ctas">
+        <a href="#models" class="btn btn-primary">See models and prices<span class="chev-r" aria-hidden="true">›</span></a>
+        <a href="#order" class="btn btn-outline">Place an order</a>
+      </div>
     </div>
+    <figure class="shot">
+      <div class="shot-photo" data-photo="okada"></div>
+      <div class="ui-card ui-plan">
+        <div class="ui-head"><img src="assets/logo-mark.svg" alt="" width="22" height="22"><span>Volta Direct</span><span class="ui-pill">In stock, Lagos</span></div>
+        <p class="ui-title">Volta Okada S</p>
+        <p class="ui-amount">₦1,350,000</p>
+        <div class="ui-meta"><span>About 100 km per charge</span></div>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="band band-first">
+<section class="band">
   <div class="wrap">
     <div class="head-row">
-      <h2>From the factory floor to your street</h2>
+      <h2 class="sec-title">From the factory floor to your street</h2>
       <p class="muted">About five to seven weeks for new orders</p>
     </div>
     <ol class="route">
@@ -101,7 +111,7 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <h2>Models and cash prices</h2>
+        <h2 class="sec-title">Models and cash prices</h2>
         <p class="muted" id="result-count"></p>
       </div>
       <div class="chips" role="group" aria-label="Filter by type">
@@ -118,8 +128,7 @@
 <section class="band">
   <div class="wrap split">
     <div class="split-copy">
-      <h2>Why buying direct costs less</h2>
-      <p class="lede">Most electric vehicles in Nigeria pass through two or three traders before they reach you. Each one adds a margin. We cut them out.</p>
+      <h2 class="sec-title">Why buying direct costs less. <span>Most electric vehicles in Nigeria pass through two or three traders before they reach you. Each one adds a margin. We cut them out.</span></h2>
     </div>
     <div class="ladder" aria-label="How the price builds up">
       <div class="ladder-row"><span>Factory price</span><i style="--w:62%"></i></div>
@@ -134,7 +143,7 @@
 <section id="order" class="band band-ink">
   <div class="wrap split">
     <div class="split-copy">
-      <h2>Place an order</h2>
+      <h2 class="sec-title">Place an order</h2>
       <p class="lede">Buying one, or twenty? Send us the details and we’ll confirm price and delivery date on WhatsApp.</p>
       <dl class="facts">
         <div><dt>Deposit</dt><dd>30% to order from China</dd></div>
@@ -150,7 +159,7 @@
         <label>How many<input name="Quantity" type="number" min="1" value="1" required></label>
       </div>
       <label>Deliver to<select name="City"><option>Lagos</option><option>Abuja</option><option>Kano</option></select></label>
-      <button class="btn btn-dark btn-block" type="submit">Send order on WhatsApp</button>
+      <button class="btn btn-primary btn-block" type="submit">Send order on WhatsApp</button>
     </form>
   </div>
 </section>
@@ -164,7 +173,7 @@
       <div class="footer-brand">
         <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
         <p>Electric vehicles for people who work on Nigerian roads.</p>
-        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
+        <a class="btn btn-outline btn-small wa-link" href="#">Chat on WhatsApp</a>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -193,6 +202,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612030138"></script>
+<script src="script.js?v=202612071603"></script>
 </body>
 </html>

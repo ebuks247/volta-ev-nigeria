@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612030138">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=202612071603">
 </head>
 <body data-page="home">
 
@@ -43,7 +43,7 @@
     </nav>
     <div class="nav-actions">
       <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
-      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
+      <a href="hire.html#apply" class="btn btn-primary btn-small">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
     </div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
@@ -53,16 +53,43 @@
 
 <main id="top">
 
-<!-- Hero: headline + search, with the Volta current behind it -->
+<!-- Hero -->
 <section class="hero">
-  <div class="current" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1>Electric okadas and kekes that pay for themselves.</h1>
       <p class="hero-sub">Buy one outright or hire it for a weekly payment that costs less than the petrol you buy today. Charged on solar, serviced in Lagos.</p>
+      <div class="hero-ctas">
+        <a href="hire.html#apply" class="btn btn-primary">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
+        <a href="connect.html#quote" class="btn btn-outline">Bulk orders</a>
+      </div>
     </div>
 
-    <form class="finder" id="finder" aria-label="Find a vehicle">
+    <figure class="shot" aria-label="A Volta keke on a hire plan">
+      <div class="shot-photo" data-photo="keke"></div>
+      <div class="ui-card ui-plan">
+        <div class="ui-head">
+          <img src="assets/logo-mark.svg" alt="" width="22" height="22">
+          <span>Volta Hire</span>
+          <span class="ui-pill">Keke plan</span>
+        </div>
+        <p class="ui-amount">₦35,000<small> a week</small></p>
+        <div class="ui-progress"><i style="width:62%"></i></div>
+        <div class="ui-meta"><span>Week 64 of 104</span><span>Then it’s yours</span></div>
+      </div>
+      <div class="ui-card ui-batt">
+        <span class="ui-label">Battery</span>
+        <b>86%</b>
+        <span class="ui-label">About 86 km left</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Finder: one search bar across the frame -->
+<section class="finder-band" aria-label="Find a vehicle">
+  <div class="wrap">
+    <form class="finder" id="finder">
       <div class="finder-tabs" role="tablist">
         <button type="button" role="tab" class="tab is-on" aria-selected="true" data-mode="hire">Hire to own</button>
         <button type="button" role="tab" class="tab" aria-selected="false" data-mode="buy">Buy for cash</button>
@@ -93,59 +120,69 @@
             <option value="40000">Up to ₦40,000</option>
           </select>
         </label>
-        <button class="btn btn-lime" type="submit">Show vehicles</button>
+        <button class="btn btn-primary" type="submit">Show vehicles</button>
       </div>
     </form>
+  </div>
+</section>
 
+<!-- Proof strip -->
+<section class="strip">
+  <div class="wrap">
     <ul class="proof">
-      <li><b>₦4,500</b> to cover 200 km on electric, against ₦22,500 on petrol</li>
-      <li><b>0%</b> import duty and no VAT on electric vehicles</li>
-      <li><b>18–24 months</b> and the vehicle is yours</li>
+      <li><b>₦4,500</b><span>to cover 200 km on electric, against ₦22,500 on petrol</span></li>
+      <li><b>0%</b><span>import duty and no VAT on electric vehicles</span></li>
+      <li><b>18–24 months</b><span>and the vehicle is yours</span></li>
     </ul>
   </div>
 </section>
 
 <!-- Shop by type -->
-<section class="band">
+<section class="band band-tint">
   <div class="wrap">
-    <div class="head-row">
-      <h2>What do you drive for work?</h2>
-    </div>
+    <h2 class="sec-title">What do you drive for work?</h2>
     <div class="types">
       <button class="type" data-jump="bike">
+        <span class="type-text">
+          <span class="type-name">Okada</span>
+          <span class="type-from">Hire from ₦25,000 a week</span>
+        </span>
         <span class="type-art" data-art="bike"></span>
-        <span class="type-name">Okada</span>
-        <span class="type-from">Hire from ₦25,000 a week</span>
+        <span class="corner" aria-hidden="true">›</span>
       </button>
       <button class="type" data-jump="keke">
+        <span class="type-text">
+          <span class="type-name">Keke</span>
+          <span class="type-from">Hire from ₦35,000 a week</span>
+        </span>
         <span class="type-art" data-art="keke"></span>
-        <span class="type-name">Keke</span>
-        <span class="type-from">Hire from ₦35,000 a week</span>
+        <span class="corner" aria-hidden="true">›</span>
       </button>
       <button class="type" data-jump="car">
+        <span class="type-text">
+          <span class="type-name">Car</span>
+          <span class="type-from">Hybrids and EVs, sourced to order</span>
+        </span>
         <span class="type-art" data-art="car"></span>
-        <span class="type-name">Car</span>
-        <span class="type-from">Hybrids and EVs, sourced to order</span>
+        <span class="corner" aria-hidden="true">›</span>
       </button>
     </div>
   </div>
 </section>
 
 <!-- Listings -->
-<section id="vehicles" class="band band-tint">
+<section id="vehicles" class="band">
   <div class="wrap">
     <div class="head-row">
       <div>
-        <h2>Vehicles in stock</h2>
-        <p class="muted" id="result-count">6 vehicles</p>
+        <h2 class="sec-title">Vehicles in stock</h2>
+        <p class="count" id="result-count">6 vehicles</p>
       </div>
-      <div class="list-tools">
-        <div class="chips" role="group" aria-label="Filter by type">
-          <button class="chip is-on" data-filter="all">All</button>
-          <button class="chip" data-filter="bike">Okadas</button>
-          <button class="chip" data-filter="keke">Kekes</button>
-          <button class="chip" data-filter="car">Cars</button>
-        </div>
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button class="chip is-on" data-filter="all">All</button>
+        <button class="chip" data-filter="bike">Okadas</button>
+        <button class="chip" data-filter="keke">Kekes</button>
+        <button class="chip" data-filter="car">Cars</button>
       </div>
     </div>
     <div class="listings" id="listings"></div>
@@ -154,11 +191,10 @@
 </section>
 
 <!-- Savings calculator -->
-<section id="savings" class="band">
+<section id="savings" class="band band-tint">
   <div class="wrap split">
     <div class="split-copy">
-      <h2>See what you stop spending on fuel.</h2>
-      <p class="lede">Move the slider to the distance you cover in a normal working day. We compare it with petrol at today’s pump price.</p>
+      <h2 class="sec-title">See what you stop spending on fuel. <span>Move the slider to the distance you cover in a normal working day. We compare it with petrol at today’s pump price.</span></h2>
       <p class="fine">Based on Nigeria’s Pi-CNG &amp; EV office estimate: ₦22,500 of petrol against ₦4,500 of charging for 200 km.</p>
     </div>
     <div class="calc">
@@ -189,32 +225,27 @@
 </section>
 
 <!-- The three Volta businesses -->
-<section id="businesses" class="band band-tint">
+<section id="businesses" class="band">
   <div class="wrap">
-    <div class="head-row">
-      <div>
-        <h2>One company, three ways to work with us.</h2>
-        <p class="lede">Pick the one that fits you. Each has its own team and its own page.</p>
-      </div>
-    </div>
+    <h2 class="sec-title">One company, three ways to work with us. <span>Pick the one that fits you. Each has its own team and its own page.</span></h2>
     <div class="biz-grid">
       <a class="biz biz-connect" href="connect.html">
-        <span class="biz-name">Volta Connect</span>
+        <span class="biz-name"><i class="biz-dot"></i>Volta Connect</span>
         <h3>You need vehicles. Someone is selling them. We bring you together.</h3>
         <p>For fleets, unions and logistics firms buying in bulk, and for dealers who want more buyers. The seller pays our fee.</p>
-        <span class="biz-link">See Volta Connect</span>
+        <span class="biz-link">See Volta Connect<span class="chev-r" aria-hidden="true">›</span></span>
       </a>
       <a class="biz biz-direct" href="direct.html">
-        <span class="biz-name">Volta Direct</span>
+        <span class="biz-name"><i class="biz-dot"></i>Volta Direct</span>
         <h3>Okadas and kekes bought straight from the factory, sold in Lagos.</h3>
         <p>No middle traders. We inspect in China, ship, clear and register, then sell to you for cash.</p>
-        <span class="biz-link">See Volta Direct</span>
+        <span class="biz-link">See Volta Direct<span class="chev-r" aria-hidden="true">›</span></span>
       </a>
       <a class="biz biz-hire" href="hire.html">
-        <span class="biz-name">Volta Hire</span>
+        <span class="biz-name"><i class="biz-dot"></i>Volta Hire</span>
         <h3>Small deposit, weekly payments, then the vehicle is yours.</h3>
         <p>From ₦25,000 a week for an okada. Battery swaps and servicing included while you pay.</p>
-        <span class="biz-link">See Volta Hire</span>
+        <span class="biz-link">See Volta Hire<span class="chev-r" aria-hidden="true">›</span></span>
       </a>
     </div>
   </div>
@@ -224,9 +255,9 @@
 <section id="fleets" class="band band-ink">
   <div class="wrap split">
     <div class="split-copy">
-      <h2>Running ten vehicles or a thousand?</h2>
+      <h2 class="sec-title">Running ten vehicles or a thousand?</h2>
       <p class="lede">Logistics companies, transport unions and ride-hailing fleets buy through our deal desk. We source from trusted makers in China and dealers in Nigeria, check every unit before it ships, and handle clearing and registration.</p>
-      <p class="more"><a href="connect.html">How Volta Connect works</a></p>
+      <p class="more"><a href="connect.html">How Volta Connect works<span class="chev-r" aria-hidden="true">›</span></a></p>
       <dl class="facts">
         <div><dt>Bulk pricing</dt><dd>From 10 units</dd></div>
         <div><dt>Delivery to Lagos</dt><dd>About 5 weeks from order</dd></div>
@@ -243,8 +274,8 @@
 
     <div class="console" aria-label="Fleet dashboard preview with sample data">
       <div class="console-bar">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span>Fleet · Ikeja depot</span>
+        <img src="assets/logo-mark.svg" alt="" width="20" height="20">
+        <span>Fleet</span><span class="console-crumb">Ikeja depot</span>
       </div>
       <div class="console-body">
         <div class="console-kpis">
@@ -265,7 +296,7 @@
 <!-- FAQ -->
 <section id="faq" class="band">
   <div class="wrap faq-wrap">
-    <h2>Questions riders ask us</h2>
+    <h2 class="sec-title">Questions riders ask us</h2>
     <div class="faq">
       <details>
         <summary>What happens when there’s no light?</summary>
@@ -293,13 +324,14 @@
 
 </main>
 
+
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
         <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
         <p>Electric vehicles for people who work on Nigerian roads.</p>
-        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
+        <a class="btn btn-outline btn-small wa-link" href="#">Chat on WhatsApp</a>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -328,6 +360,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612030138"></script>
+<script src="script.js?v=202612071603"></script>
 </body>
 </html>

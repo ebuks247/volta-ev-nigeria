@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612030138">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=202612071603">
 </head>
 <body data-page="connect">
 
@@ -43,7 +43,7 @@
     </nav>
     <div class="nav-actions">
       <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
-      <a href="hire.html#apply" class="btn btn-dark">Apply to hire</a>
+      <a href="hire.html#apply" class="btn btn-primary btn-small">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
     </div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
@@ -53,24 +53,36 @@
 
 <main id="top">
 
-<section class="hero hero-page hero-connect">
-  <div class="current" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <p class="kicker">Volta Connect</p>
-    <h1>The right electric vehicles for your fleet, from sellers we’ve checked.</h1>
-    <p class="hero-sub">Tell us what you need. We find it among trusted dealers in Nigeria and makers in China, check it, and get you a better price than you’d get alone. The seller pays our fee.</p>
-    <div class="hero-ctas">
-      <a href="#quote" class="btn btn-lime">Request a quote</a>
-      <a href="#sellers" class="btn btn-ghost-light">I sell electric vehicles</a>
+<section class="hero hero-page" data-biz="connect">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><i class="biz-dot"></i>Volta Connect</p>
+      <h1>The right electric vehicles for your fleet, from sellers we’ve checked.</h1>
+      <p class="hero-sub">Tell us what you need. We find it among trusted dealers in Nigeria and makers in China, check it, and get you a better price than you’d get alone. The seller pays our fee.</p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn btn-primary">Request a quote<span class="chev-r" aria-hidden="true">›</span></a>
+        <a href="#sellers" class="btn btn-outline">I sell electric vehicles</a>
+      </div>
     </div>
+    <figure class="shot">
+      <div class="shot-photo" data-photo="dispatch"></div>
+      <div class="ui-card ui-plan">
+        <div class="ui-head"><img src="assets/logo-mark.svg" alt="" width="22" height="22"><span>Volta Connect</span><span class="ui-pill">Request a quote</span></div>
+        <dl class="ui-list">
+          <div><dt>Minimum order</dt><dd>10 vehicles</dd></div>
+          <div><dt>Offers in</dt><dd>About one week</dd></div>
+          <div><dt>Our fee</dt><dd>Paid by the seller</dd></div>
+        </dl>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="band band-first">
+<section class="band">
   <div class="wrap">
     <div class="who">
       <div class="who-col">
-        <h2>For buyers</h2>
+        <h2 class="sec-title">For buyers</h2>
         <p class="lede">Logistics companies, transport unions, cooperatives, ride-hailing fleets and state programmes.</p>
         <ol class="steps">
           <li>
@@ -88,7 +100,7 @@
         </ol>
       </div>
       <div class="who-col" id="sellers">
-        <h2>For sellers</h2>
+        <h2 class="sec-title">For sellers</h2>
         <p class="lede">Dealers, importers and factories with electric okadas, kekes, buses or cars to sell in Nigeria.</p>
         <ol class="steps">
           <li>
@@ -104,7 +116,7 @@
             <p>A small commission on completed sales only. No sale, no fee.</p>
           </li>
         </ol>
-        <a class="btn btn-dark" id="seller-wa" href="#">List your vehicles on WhatsApp</a>
+        <a class="btn btn-primary" id="seller-wa" href="#">List your vehicles on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -113,7 +125,7 @@
 <section class="band band-tint">
   <div class="wrap">
     <div class="head-row">
-      <h2>What we check before a vehicle reaches you</h2>
+      <h2 class="sec-title">What we check before a vehicle reaches you</h2>
     </div>
     <div class="checks">
       <div><h3>Battery</h3><p>Real capacity, charge time and the number of cycles the maker guarantees.</p></div>
@@ -127,7 +139,7 @@
 <section class="band">
   <div class="wrap">
     <div class="head-row">
-      <h2>What buyers ask for most</h2>
+      <h2 class="sec-title">What buyers ask for most</h2>
     </div>
     <table class="spec-table">
       <thead><tr><th>Vehicle</th><th>Who buys it</th><th>Typical order</th><th>Price guide per unit</th></tr></thead>
@@ -145,7 +157,7 @@
 <section id="quote" class="band band-ink">
   <div class="wrap split">
     <div class="split-copy">
-      <h2>Request a quote</h2>
+      <h2 class="sec-title">Request a quote</h2>
       <p class="lede">Fill this in and we’ll reply on WhatsApp within one working day.</p>
       <dl class="facts">
         <div><dt>Minimum order</dt><dd>10 vehicles</dd></div>
@@ -162,7 +174,7 @@
         <label>How many<input name="Quantity" type="number" min="10" value="10" required></label>
       </div>
       <label>When do you need them?<select name="Needed by"><option>Within a month</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just exploring</option></select></label>
-      <button class="btn btn-dark btn-block" type="submit">Send request on WhatsApp</button>
+      <button class="btn btn-primary btn-block" type="submit">Send request on WhatsApp</button>
     </form>
   </div>
 </section>
@@ -176,7 +188,7 @@
       <div class="footer-brand">
         <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
         <p>Electric vehicles for people who work on Nigerian roads.</p>
-        <a class="btn btn-lime btn-small wa-link" href="#">Chat on WhatsApp</a>
+        <a class="btn btn-outline btn-small wa-link" href="#">Chat on WhatsApp</a>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -205,6 +217,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612030138"></script>
+<script src="script.js?v=202612071603"></script>
 </body>
 </html>

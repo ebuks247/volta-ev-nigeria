@@ -50,24 +50,6 @@ const $$ = (s) => document.querySelectorAll(s);
 const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
 const whatsapp = (text) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 
-// Line drawings of each vehicle (side view).
-const ART = {
-  bike: `<svg viewBox="0 0 220 120" aria-hidden="true" fill="none" stroke="#0B1F33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="50" cy="90" r="22" fill="#fff"/><circle cx="172" cy="90" r="22" fill="#fff"/>
-    <path d="M150 74 L162 34 M150 32 H176"/>
-    <path d="M28 78 Q30 56 58 54 H116 Q128 54 134 64 L146 78 Z" fill="#fff"/>
-    <path d="M62 46 H112"/><path d="M146 78 H158"/>
-    <path d="M96 58 l-8 12 h8 l-4 10 12-15 h-8 z" fill="#D7F64A" stroke-width="2.5"/></svg>`,
-  keke: `<svg viewBox="0 0 220 120" aria-hidden="true" fill="none" stroke="#0B1F33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M30 22 H148 Q156 22 160 30 L174 62"/><path d="M34 22 V62"/><path d="M96 22 V62"/>
-    <path d="M22 88 V68 Q22 62 30 62 H162 Q178 64 186 78 L192 88 Z" fill="#fff"/>
-    <circle cx="58" cy="92" r="16" fill="#fff"/><circle cx="176" cy="92" r="14" fill="#fff"/>
-    <path d="M132 64 l-7 11 h7 l-3 9 11-14 h-7 z" fill="#D7F64A" stroke-width="2.5"/></svg>`,
-  car: `<svg viewBox="0 0 220 120" aria-hidden="true" fill="none" stroke="#0B1F33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 84 V66 L46 58 L76 32 H146 L176 58 L204 64 V84 Z"/><path d="M84 38 L66 58 H170 L144 38 Z"/>
-    <circle cx="60" cy="88" r="16" fill="#fff"/><circle cx="164" cy="88" r="16" fill="#fff"/>
-    <path d="M114 64 l-7 12 h7 l-3 10 11-15 h-7 z" fill="#D7F64A" stroke-width="2.5"/></svg>`
-};
 const KIND = { bike: "Electric okada", keke: "Electric keke", car: "Car" };
 
 // ===== Listings (home page and Volta Direct) =====
@@ -89,7 +71,7 @@ function renderListings() {
   }
   listingsEl.innerHTML = list.map((v) => `
     <article class="listing">
-      <div class="listing-art">${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px")}<span class="listing-tag">${v.tag}</span></div>
+      <div class="listing-art">${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}<span class="listing-tag">${v.tag}</span></div>
       <div class="listing-body">
         <span class="listing-kind">${KIND[v.type]}</span>
         <h3>${v.name}</h3>
@@ -98,7 +80,7 @@ function renderListings() {
           ${v.weekly && !directOnly ? `<span>or ${naira(v.weekly)} a week</span>` : ""}
         </div>
         <ul class="listing-specs">${v.specs.map((s) => `<li>${s}</li>`).join("")}</ul>
-        <a class="btn btn-dark btn-small" target="_blank" rel="noopener"
+        <a class="btn btn-outline btn-block" target="_blank" rel="noopener"
            href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">Ask about this ${v.type === "car" ? "car" : v.type === "keke" ? "keke" : "okada"}</a>
       </div>
     </article>`).join("");
@@ -112,7 +94,8 @@ function setType(type) {
 }
 $$(".chip").forEach((c) => c.addEventListener("click", () => setType(c.dataset.filter)));
 
-// Shop-by-type tiles (home)
+// Hero photos and shop-by-type tiles
+$$(".shot-photo").forEach((el) => (el.innerHTML = photoTag(el.dataset.photo, "(max-width: 960px) 100vw, 560px")));
 $$(".type-art").forEach((el) => (el.innerHTML = photoTag(TYPE_PHOTO[el.dataset.art], "(max-width: 640px) 100vw, 380px")));
 $$(".type").forEach((t) => t.addEventListener("click", () => {
   setType(t.dataset.jump);
