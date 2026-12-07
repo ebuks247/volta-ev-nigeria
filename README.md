@@ -31,3 +31,16 @@ Address and email are in `index.html`. Search for `[Office address` and `[email`
 ## Photo credits
 
 Vehicle photos are from Unsplash and free to use under the Unsplash License: including Ather Energy, Om Kamath, Anisa Gauri, Zoshua Colah and Benjamin Brunner.
+
+## Design system: shapes
+
+Every surface on the site uses one of four corner sizes, set at the top of `styles.css`:
+
+| Token | Size | Used for |
+|---|---|---|
+| `--r` | 20px | Cards and panels (vehicle cards, business cards, forms, calculators, tables) |
+| `--r-in` | 14px | Photos and boxes inside a card |
+| `--r-sm` | 12px | Form fields and small boxes |
+| `--pill` | fully round | Buttons, tags, chips, toggles and tabs |
+
+Cards follow the vehicle card: white, a thin grey border, 8px of padding around an inset rounded photo, and a soft lift on hover.
