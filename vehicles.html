@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All vehicles | Volta electric okadas, kekes and cars</title>
+<meta name="description" content="Browse every Volta electric okada, keke and car. Filter by type, availability and weekly payment.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=202612072034">
+</head>
+<body data-page="vehicles">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo" aria-label="Volta home">
+      <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+      <span>volta</span>
+    </a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="vehicles.html" aria-current="page">Vehicles</a>
+      <div class="has-menu">
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="dropdown" id="biz-menu">
+          <a class="drop-item" href="connect.html">
+            <span class="drop-icon drop-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Connect</b><small>We match EV sellers with fleets, unions and riders, for a fee the seller pays.</small></span>
+          </a>
+          <a class="drop-item" href="direct.html">
+            <span class="drop-icon drop-direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Direct</b><small>Factory-direct okadas and kekes, imported from China and sold for cash in Lagos.</small></span>
+          </a>
+          <a class="drop-item" href="hire.html">
+            <span class="drop-icon drop-hire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Hire</b><small>Small deposit, weekly payments, and the vehicle is yours in 18 to 24 months.</small></span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#savings">Savings</a>
+      <a href="index.html#faq">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
+      <a href="hire.html#apply" class="btn btn-primary btn-small">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="band band-first shop-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Vehicles</span></nav>
+    <h1 class="shop-title">All vehicles</h1>
+    <p class="shop-sub">Electric okadas, kekes and cars. Hire to own with a weekly payment, or buy for cash.</p>
+  </div>
+</section>
+
+<section class="band shop-band">
+  <div class="wrap shop">
+
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button type="button" class="link-btn" id="clear-filters">Clear all</button>
+        <button type="button" class="filters-close" id="close-filters" aria-label="Close filters">×</button>
+      </div>
+
+      <label class="search-field">
+        <span class="sr">Search vehicles</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <input type="search" id="q" placeholder="Search by name">
+      </label>
+
+      <fieldset class="fgroup">
+        <legend>Vehicle type</legend>
+        <label class="check"><input type="checkbox" name="type" value="bike"><span class="box"></span>Okada<em data-count="type:bike"></em></label>
+        <label class="check"><input type="checkbox" name="type" value="keke"><span class="box"></span>Keke<em data-count="type:keke"></em></label>
+        <label class="check"><input type="checkbox" name="type" value="car"><span class="box"></span>Car<em data-count="type:car"></em></label>
+      </fieldset>
+
+      <fieldset class="fgroup">
+        <legend>Availability</legend>
+        <label class="check"><input type="checkbox" name="status" value="in"><span class="box"></span><i class="dot is-in"></i>In stock<em data-count="status:in"></em></label>
+        <label class="check"><input type="checkbox" name="status" value="soon"><span class="box"></span><i class="dot is-soon"></i>Arriving soon<em data-count="status:soon"></em></label>
+        <label class="check"><input type="checkbox" name="status" value="order"><span class="box"></span><i class="dot is-order"></i>Sourced to order<em data-count="status:order"></em></label>
+      </fieldset>
+
+      <fieldset class="fgroup">
+        <legend>How you pay</legend>
+        <div class="seg seg-full" role="radiogroup">
+          <label><input type="radio" name="pay" value="any" checked><span>Any</span></label>
+          <label><input type="radio" name="pay" value="hire"><span>Hire to own</span></label>
+          <label><input type="radio" name="pay" value="cash"><span>Cash</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fgroup">
+        <legend>Weekly payment, up to <output id="budget-out">Any amount</output></legend>
+        <span class="v-rail"><span class="v-seg" aria-hidden="true"></span><input type="range" class="v-range" id="budget" min="20000" max="42000" step="2000" value="42000" aria-label="Maximum weekly payment"></span>
+        <span class="v-scale" aria-hidden="true"><span>₦20,000</span><span>Any</span></span>
+      </fieldset>
+
+      <button type="button" class="btn btn-primary btn-block filters-apply" id="apply-filters">Show vehicles</button>
+    </aside>
+
+    <div class="results">
+      <div class="results-bar">
+        <p class="results-count" id="shop-count">12 vehicles</p>
+        <div class="results-tools">
+          <button type="button" class="btn btn-outline btn-small filters-open" id="open-filters">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>Filters
+          </button>
+          <label class="sort">
+            <span class="sr">Sort by</span>
+            <select id="sort">
+              <option value="rec">Recommended</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="weekly">Lowest weekly payment</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="active-filters" id="active-filters"></div>
+      <div class="listings listings-shop" id="shop-grid"></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <p>Electric vehicles for people who work on Nigerian roads.</p>
+        <a class="btn btn-outline btn-small wa-link" href="#">Chat on WhatsApp</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Businesses</h4>
+          <a href="connect.html">Volta Connect</a>
+          <a href="direct.html">Volta Direct</a>
+          <a href="hire.html">Volta Hire</a>
+        </div>
+        <div>
+          <h4>Vehicles</h4>
+          <a href="vehicles.html?type=bike">Electric okadas</a>
+          <a href="vehicles.html?type=keke">Electric kekes</a>
+          <a href="vehicles.html?type=car">Cars</a>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <p>[Office address, Lagos]</p>
+          <p>[email@volta-ev.ng]</p>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="year"></span> Volta EV Nigeria</p>
+      <p>Prices in naira. Figures are estimates and can change.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=202612072034"></script>
+</body>
+</html>

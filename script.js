@@ -4,22 +4,38 @@
 const WHATSAPP_NUMBER = "2340000000000";
 
 // Vehicles on the site. Change names, prices, labels and the two short features (chips) here.
+// price: the cash price in naira (use 0 for "Price on request").
 // weekly: the hire payment per week (use 0 if the vehicle is cash or order only).
 // status: "in" (in stock), "soon" (arriving) or "order" (sourced to order). chips: two short features.
+// The first six show on the home page; every vehicle shows on the Vehicles page.
 const VEHICLES = [
-  { type: "bike", name: "Volta Okada S", tag: "In stock, Lagos", status: "in", cash: "₦1,350,000", weekly: 25000, photo: "okada",
+  { type: "bike", name: "Volta Okada S", status: "in", price: 1350000, weekly: 25000, photo: "okada",
     chips: ["100 km a charge", "Battery swaps"] },
-  { type: "bike", name: "Volta Dispatch", tag: "In stock, Lagos", status: "in", cash: "₦1,450,000", weekly: 27000, photo: "dispatch",
+  { type: "bike", name: "Volta Dispatch", status: "in", price: 1450000, weekly: 27000, photo: "dispatch",
     chips: ["Delivery rack", "GPS tracking"] },
-  { type: "keke", name: "Volta Keke 3", tag: "In stock, Lagos", status: "in", cash: "₦3,100,000", weekly: 35000, photo: "keke",
+  { type: "keke", name: "Volta Keke 3", status: "in", price: 3100000, weekly: 35000, photo: "keke",
     chips: ["3 passengers", "Swappable battery"] },
-  { type: "keke", name: "Volta Keke Cargo", tag: "Arriving January", status: "soon", cash: "₦3,300,000", weekly: 38000, photo: "kekeCargo",
+  { type: "keke", name: "Volta Keke Cargo", status: "soon", price: 3300000, weekly: 38000, photo: "kekeCargo",
     chips: ["Flatbed", "Strong suspension"] },
-  { type: "car", name: "Range-extender SUV", tag: "Sourced to order", status: "order", cash: "Price on request", weekly: 0, photo: "suv",
+  { type: "car", name: "Range-extender SUV", status: "order", price: 0, weekly: 0, photo: "suv",
     chips: ["Petrol backup", "No charger needed"] },
-  { type: "car", name: "Hybrid crossover", tag: "Sourced to order", status: "order", cash: "Price on request", weekly: 0, photo: "saloon",
-    chips: ["Low fuel use", "Easy to service"] }
+  { type: "car", name: "Hybrid crossover", status: "order", price: 0, weekly: 0, photo: "saloon",
+    chips: ["Low fuel use", "Easy to service"] },
+  { type: "bike", name: "Volta Okada Lite", status: "in", price: 1150000, weekly: 22000, photo: "okadaLite",
+    chips: ["80 km a charge", "Light frame"] },
+  { type: "bike", name: "Volta Okada Max", status: "soon", price: 1650000, weekly: 30000, photo: "okadaMax",
+    chips: ["140 km a charge", "Two batteries"] },
+  { type: "keke", name: "Volta Keke Plus", status: "in", price: 3450000, weekly: 40000, photo: "kekePlus",
+    chips: ["4 passengers", "Longer range"] },
+  { type: "car", name: "Compact EV hatchback", status: "order", price: 0, weekly: 0, photo: "hatch",
+    chips: ["City size", "Home charging"] },
+  { type: "car", name: "Electric saloon", status: "order", price: 0, weekly: 0, photo: "evSaloon",
+    chips: ["Long range", "Fast charging"] },
+  { type: "car", name: "Electric crossover", status: "order", price: 0, weekly: 0, photo: "evCross",
+    chips: ["Raised seating", "Home charging"] }
 ];
+// The labels shown on each card for each status. "Arriving January" can be changed here.
+const STATUS_TAG = { in: "In stock, Lagos", soon: "Arriving January", order: "Sourced to order" };
 
 // Photos (free to use under the Unsplash License). Every vehicle faces right:
 // "flip: true" mirrors a photo that faces left. "focus" says which part of the photo to keep.
@@ -29,7 +45,13 @@ const PHOTOS = {
   keke:      { id: "1738555181172-7a26a8d5843e", focus: "50% 60%", flip: false, alt: "Yellow keke parked on the roadside" },
   kekeCargo: { id: "1742282302368-823c94c174ea", focus: "55% 75%", flip: true,  alt: "Black keke parked at the roadside" },
   suv:       { id: "1711921127509-ad697497c7f3", focus: "40% 60%", flip: false, alt: "Silver electric SUV on a gravel road" },
-  saloon:    { id: "1657180220872-3cb760683349", focus: "50% 65%", flip: false, alt: "White hybrid crossover parked on a road" }
+  saloon:    { id: "1657180220872-3cb760683349", focus: "50% 65%", flip: false, alt: "White hybrid crossover parked on a road" },
+  okadaLite: { id: "1648204834832-78e68052c04f", focus: "50% 60%", flip: true,  alt: "Black electric scooter parked on a road" },
+  okadaMax:  { id: "1519750292352-c9fc17322ed7", focus: "50% 45%", flip: true,  alt: "Red scooter parked by the roadside" },
+  kekePlus:  { id: "1776283925399-4fa4e2b3564d", focus: "50% 60%", flip: false, alt: "Red keke parked on a street" },
+  hatch:     { id: "1656199133291-8bd65cc1369f", focus: "50% 60%", flip: false, alt: "Silver electric hatchback parked on a street" },
+  evSaloon:  { id: "1786013555557-44cb0269da7f", focus: "55% 60%", flip: false, alt: "Blue electric saloon parked in a field" },
+  evCross:   { id: "1770289711977-3f4e1682418b", focus: "50% 60%", flip: false, alt: "Blue electric crossover parked on a driveway" }
 };
 const TYPE_PHOTO = { bike: "okada", keke: "keke", car: "suv" };
 
@@ -51,78 +73,214 @@ const $$ = (s) => document.querySelectorAll(s);
 const naira = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
 const whatsapp = (text) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 
-const KIND = { bike: "Electric okada", keke: "Electric keke", car: "Car" };
 
-// ===== Listings (home page and Volta Direct) =====
-const listingsEl = $("#listings");
-const directOnly = listingsEl && listingsEl.dataset.show === "cash";
-let state = { type: "all", budget: "any", mode: "hire" };
+// ===== Vehicle cards =====
+const cashText = (v) => (v.price ? naira(v.price) : "Price on request");
+const ASK_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg>';
 
-function renderListings() {
-  if (!listingsEl) return;
-  const list = VEHICLES.filter((v) =>
-    (!directOnly || v.type !== "car") &&
-    (state.type === "all" || v.type === state.type) &&
-    (state.budget === "any" || (v.weekly > 0 && v.weekly <= Number(state.budget)))
-  );
-  $("#result-count").textContent = list.length === 1 ? "1 vehicle" : list.length + " vehicles";
-  if (!list.length) {
-    listingsEl.innerHTML = `<div class="empty"><h3>Nothing fits that budget yet</h3><p class="muted">Raise the weekly budget, or message us and we’ll find one.</p></div>`;
-    return;
-  }
-  listingsEl.innerHTML = list.map((v) => `
+function cardHTML(v, cashOnly) {
+  const sub = v.weekly && !cashOnly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
+  return `
     <article class="listing">
       <div class="listing-art">
         ${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}
-        <span class="listing-tag is-${v.status}"><i></i>${v.tag}</span>
+        <span class="listing-tag is-${v.status}"><i></i>${STATUS_TAG[v.status]}</span>
       </div>
       <div class="listing-body">
         <h3>${v.name}</h3>
         <ul class="listing-chips">${v.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
         <div class="listing-foot">
-          <div class="listing-price">
-            <b>${v.cash}</b>
-            ${v.weekly && !directOnly ? `<span>or ${naira(v.weekly)} a week</span>` : `<span>${v.weekly ? "Cash price" : "We quote on request"}</span>`}
-          </div>
+          <div class="listing-price"><b>${cashText(v)}</b><span>${sub}</span></div>
           <a class="ask" target="_blank" rel="noopener" aria-label="Ask about the ${v.name} on WhatsApp"
-             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg>Ask
-          </a>
+             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">${ASK_ICON}Ask</a>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
 }
 
-function setType(type) {
-  state.type = type;
-  $$(".chip").forEach((c) => c.classList.toggle("is-on", c.dataset.filter === type));
-  if ($("#f-type")) $("#f-type").value = type;
-  renderListings();
+// Home: the first six vehicles. Volta Direct: okadas and kekes, cash prices.
+const listingsEl = $("#listings");
+if (listingsEl) {
+  const cashOnly = listingsEl.dataset.show === "cash";
+  const list = cashOnly ? VEHICLES.filter((v) => v.type !== "car") : VEHICLES.slice(0, 6);
+  listingsEl.innerHTML = list.map((v) => cardHTML(v, cashOnly)).join("");
+  if ($("#result-count")) $("#result-count").textContent = `Showing ${list.length} of ${VEHICLES.length} vehicles`;
 }
-$$(".chip").forEach((c) => c.addEventListener("click", () => setType(c.dataset.filter)));
 
-// Hero photos and shop-by-type tiles
+// Hero photos and shop-by-type tiles (tiles open the Vehicles page, filtered)
 $$(".shot-photo").forEach((el) => (el.innerHTML = photoTag(el.dataset.photo, "(max-width: 960px) 100vw, 560px")));
 $$(".type-art").forEach((el) => (el.innerHTML = photoTag(TYPE_PHOTO[el.dataset.art], "(max-width: 640px) 100vw, 380px")));
-$$(".type").forEach((t) => t.addEventListener("click", () => {
-  setType(t.dataset.jump);
-  $("#vehicles").scrollIntoView();
-}));
+$$(".type").forEach((t) => t.addEventListener("click", () => { location.href = "vehicles.html?type=" + t.dataset.jump; }));
 
-// Hero search (home)
+// Hero search (home): sends the choices to the Vehicles page
+let finderMode = "hire";
 $$(".tab").forEach((tab) => tab.addEventListener("click", () => {
   $$(".tab").forEach((t) => { t.classList.toggle("is-on", t === tab); t.setAttribute("aria-selected", t === tab); });
-  state.mode = tab.dataset.mode;
-  $("#f-budget").disabled = state.mode === "buy";
-  $("#f-budget-label").textContent = state.mode === "buy" ? "Weekly budget (hire only)" : "Weekly budget";
+  finderMode = tab.dataset.mode;
+  $("#f-budget").disabled = finderMode === "buy";
+  $("#f-budget-label").textContent = finderMode === "buy" ? "Weekly budget (hire only)" : "Weekly budget";
 }));
 if ($("#finder")) $("#finder").addEventListener("submit", (e) => {
   e.preventDefault();
-  state.budget = state.mode === "buy" ? "any" : $("#f-budget").value;
-  setType($("#f-type").value);
-  $("#vehicles").scrollIntoView();
+  const q = new URLSearchParams();
+  if ($("#f-type").value !== "all") q.set("type", $("#f-type").value);
+  q.set("pay", finderMode === "buy" ? "cash" : "hire");
+  if (finderMode !== "buy" && $("#f-budget").value !== "any") q.set("budget", $("#f-budget").value);
+  location.href = "vehicles.html?" + q.toString();
 });
-renderListings();
+
+// ===== Vehicles page: filters, sorting and pages =====
+const shopGrid = $("#shop-grid");
+if (shopGrid) {
+  const PER_PAGE = 10;
+  const BUDGET_ANY = 42000;
+  const params = new URLSearchParams(location.search);
+  const f = {
+    q: params.get("q") || "",
+    type: (params.get("type") || "").split(",").filter(Boolean),
+    status: (params.get("status") || "").split(",").filter(Boolean),
+    pay: params.get("pay") || "any",
+    budget: Number(params.get("budget")) || BUDGET_ANY,
+    sort: params.get("sort") || "rec",
+    page: Number(params.get("page")) || 1
+  };
+  const LABEL = { bike: "Okada", keke: "Keke", car: "Car", in: "In stock", soon: "Arriving soon", order: "Sourced to order", hire: "Hire to own", cash: "Cash" };
+
+  // Put the starting values into the controls
+  $("#q").value = f.q;
+  $$('input[name="type"]').forEach((i) => (i.checked = f.type.includes(i.value)));
+  $$('input[name="status"]').forEach((i) => (i.checked = f.status.includes(i.value)));
+  $$('input[name="pay"]').forEach((i) => (i.checked = i.value === f.pay));
+  $("#budget").value = Math.min(BUDGET_ANY, Math.max(20000, f.budget));
+  $("#sort").value = f.sort;
+
+  // Show the count beside each checkbox
+  $$("[data-count]").forEach((em) => {
+    const [k, val] = em.dataset.count.split(":");
+    em.textContent = VEHICLES.filter((v) => v[k] === val).length;
+  });
+
+  function matches(v) {
+    if (f.q && !v.name.toLowerCase().includes(f.q.toLowerCase())) return false;
+    if (f.type.length && !f.type.includes(v.type)) return false;
+    if (f.status.length && !f.status.includes(v.status)) return false;
+    if (f.pay === "hire" && !v.weekly) return false;
+    if (f.pay === "cash" && !v.price) return false;
+    if (f.budget < BUDGET_ANY && !(v.weekly && v.weekly <= f.budget)) return false;
+    return true;
+  }
+  const SORTS = {
+    rec: () => 0,
+    "price-asc": (a, b) => (a.price || Infinity) - (b.price || Infinity),
+    "price-desc": (a, b) => (b.price || -1) - (a.price || -1),
+    weekly: (a, b) => (a.weekly || Infinity) - (b.weekly || Infinity)
+  };
+
+  function saveToAddress() {
+    const q = new URLSearchParams();
+    if (f.q) q.set("q", f.q);
+    if (f.type.length) q.set("type", f.type.join(","));
+    if (f.status.length) q.set("status", f.status.join(","));
+    if (f.pay !== "any") q.set("pay", f.pay);
+    if (f.budget < BUDGET_ANY) q.set("budget", f.budget);
+    if (f.sort !== "rec") q.set("sort", f.sort);
+    if (f.page > 1) q.set("page", f.page);
+    const s = q.toString();
+    history.replaceState(null, "", s ? "?" + s : location.pathname);
+  }
+
+  function render() {
+    const list = VEHICLES.filter(matches).sort(SORTS[f.sort]);
+    const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    f.page = Math.min(Math.max(1, f.page), pages);
+    const start = (f.page - 1) * PER_PAGE;
+    const shown = list.slice(start, start + PER_PAGE);
+
+    // Slider readout and fill
+    setFill($("#budget"));
+    $("#budget-out").textContent = f.budget < BUDGET_ANY ? naira(f.budget) : "Any amount";
+
+    // Count
+    $("#shop-count").textContent = list.length
+      ? (pages > 1 ? `Showing ${start + 1}–${start + shown.length} of ${list.length} vehicles` : `${list.length} ${list.length === 1 ? "vehicle" : "vehicles"}`)
+      : "No vehicles";
+    $("#apply-filters").textContent = `Show ${list.length} ${list.length === 1 ? "vehicle" : "vehicles"}`;
+
+    // Active filter pills
+    const pills = [];
+    if (f.q) pills.push(["q", "", `“${f.q}”`]);
+    f.type.forEach((v) => pills.push(["type", v, LABEL[v]]));
+    f.status.forEach((v) => pills.push(["status", v, LABEL[v]]));
+    if (f.pay !== "any") pills.push(["pay", "", LABEL[f.pay]]);
+    if (f.budget < BUDGET_ANY) pills.push(["budget", "", `Up to ${naira(f.budget)} a week`]);
+    $("#active-filters").innerHTML = pills.map(([k, v, label]) =>
+      `<button type="button" class="pill-x" data-k="${k}" data-v="${v}" aria-label="Remove filter: ${label}">${label}<span aria-hidden="true">×</span></button>`).join("");
+
+    // Cards
+    shopGrid.innerHTML = shown.length ? shown.map((v) => cardHTML(v, f.pay === "cash")).join("")
+      : `<div class="empty"><h3>No vehicles match these filters</h3><p class="muted">Remove a filter, or message us and we’ll find one for you.</p><button type="button" class="btn btn-outline btn-small" data-clear>Clear all filters</button></div>`;
+
+    // Pages
+    const pager = $("#pager");
+    if (pages < 2) { pager.innerHTML = ""; }
+    else {
+      let html = `<button type="button" class="pg pg-step" data-page="${f.page - 1}" ${f.page === 1 ? "disabled" : ""} aria-label="Previous page">‹</button>`;
+      for (let p = 1; p <= pages; p++) html += `<button type="button" class="pg${p === f.page ? " is-on" : ""}" data-page="${p}" ${p === f.page ? 'aria-current="page"' : ""}>${p}</button>`;
+      html += `<button type="button" class="pg pg-step" data-page="${f.page + 1}" ${f.page === pages ? "disabled" : ""} aria-label="Next page">›</button>`;
+      pager.innerHTML = html;
+    }
+    saveToAddress();
+  }
+
+  function update(resetPage = true) { if (resetPage) f.page = 1; render(); }
+
+  $("#q").addEventListener("input", (e) => { f.q = e.target.value.trim(); update(); });
+  $$('input[name="type"]').forEach((i) => i.addEventListener("change", () => {
+    f.type = [...$$('input[name="type"]:checked')].map((x) => x.value); update();
+  }));
+  $$('input[name="status"]').forEach((i) => i.addEventListener("change", () => {
+    f.status = [...$$('input[name="status"]:checked')].map((x) => x.value); update();
+  }));
+  $$('input[name="pay"]').forEach((i) => i.addEventListener("change", () => { f.pay = i.value; update(); }));
+  $("#budget").addEventListener("input", (e) => { f.budget = Number(e.target.value); update(); });
+  $("#sort").addEventListener("change", (e) => { f.sort = e.target.value; update(); });
+
+  function clearAll() {
+    Object.assign(f, { q: "", type: [], status: [], pay: "any", budget: BUDGET_ANY, page: 1 });
+    $("#q").value = "";
+    $$('.filters input[type="checkbox"]').forEach((i) => (i.checked = false));
+    $$('input[name="pay"]').forEach((i) => (i.checked = i.value === "any"));
+    $("#budget").value = BUDGET_ANY;
+    render();
+  }
+  $("#clear-filters").addEventListener("click", clearAll);
+  shopGrid.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) clearAll(); });
+
+  $("#active-filters").addEventListener("click", (e) => {
+    const b = e.target.closest(".pill-x"); if (!b) return;
+    const { k, v } = b.dataset;
+    if (k === "q") { f.q = ""; $("#q").value = ""; }
+    if (k === "type" || k === "status") { f[k] = f[k].filter((x) => x !== v); $$(`input[name="${k}"][value="${v}"]`).forEach((i) => (i.checked = false)); }
+    if (k === "pay") { f.pay = "any"; $$('input[name="pay"]').forEach((i) => (i.checked = i.value === "any")); }
+    if (k === "budget") { f.budget = BUDGET_ANY; $("#budget").value = BUDGET_ANY; }
+    update();
+  });
+
+  $("#pager").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-page]"); if (!b || b.disabled) return;
+    f.page = Number(b.dataset.page); render();
+    $(".results").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Filters open as a full-screen sheet on phones
+  const panel = $("#filters");
+  const openPanel = (open) => { panel.classList.toggle("open", open); document.body.classList.toggle("no-scroll", open); };
+  $("#open-filters").addEventListener("click", () => openPanel(true));
+  $("#close-filters").addEventListener("click", () => openPanel(false));
+  $("#apply-filters").addEventListener("click", () => openPanel(false));
+
+  render();
+}
 
 // ===== Odometer numbers: each digit rolls to its new value =====
 function setOdo(el, text) {
@@ -212,7 +370,7 @@ $$("[data-plan]").forEach((a) => {
 // ===== Volta Direct: model list in the order form =====
 if ($("#direct-model")) {
   $("#direct-model").innerHTML = VEHICLES.filter((v) => v.type !== "car")
-    .map((v) => `<option>${v.name} (${v.cash})</option>`).join("");
+    .map((v) => `<option>${v.name} (${cashText(v)})</option>`).join("");
 }
 
 // ===== Forms open WhatsApp with the message filled in =====

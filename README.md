@@ -32,6 +32,12 @@ Address and email are in `index.html`. Search for `[Office address` and `[email`
 
 Vehicle photos are from Unsplash and free to use under the Unsplash License: including Ather Energy, Om Kamath, Anisa Gauri, Zoshua Colah and Benjamin Brunner.
 
+## Vehicles page
+
+`vehicles.html` lists every vehicle in `VEHICLES` (in `script.js`), 10 per page, with filters for type,
+availability, how you pay and weekly payment. To add a vehicle, add a line to `VEHICLES` and a photo to `PHOTOS`.
+The home page shows the first six.
+
 ## Design system: shapes
 
 Every surface on the site uses one of four corner sizes, set at the top of `styles.css`:

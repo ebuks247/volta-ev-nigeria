@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612071707">
+<link rel="stylesheet" href="styles.css?v=202612072034">
 </head>
 <body data-page="home">
 
@@ -20,7 +20,7 @@
       <span>volta</span>
     </a>
     <nav class="links" id="menu" aria-label="Main">
-      <a href="index.html#vehicles">Vehicles</a>
+      <a href="vehicles.html">Vehicles</a>
       <div class="has-menu">
         <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
         <div class="dropdown" id="biz-menu">
@@ -176,14 +176,9 @@
     <div class="head-row">
       <div>
         <h2 class="sec-title">Vehicles in stock</h2>
-        <p class="count" id="result-count">6 vehicles</p>
+        <p class="count" id="result-count">Showing 6 vehicles</p>
       </div>
-      <div class="chips" role="group" aria-label="Filter by type">
-        <button class="chip is-on" data-filter="all">All</button>
-        <button class="chip" data-filter="bike">Okadas</button>
-        <button class="chip" data-filter="keke">Kekes</button>
-        <button class="chip" data-filter="car">Cars</button>
-      </div>
+      <a href="vehicles.html" class="btn btn-outline btn-small">View all<span class="chev-r" aria-hidden="true">›</span></a>
     </div>
     <div class="listings" id="listings"></div>
     <p class="fine">Cash prices follow the exchange rate and can change. Message us for today’s price.</p>
@@ -343,9 +338,9 @@
         </div>
         <div>
           <h4>Vehicles</h4>
-          <a href="index.html#vehicles">Electric okadas</a>
-          <a href="index.html#vehicles">Electric kekes</a>
-          <a href="index.html#vehicles">Cars</a>
+          <a href="vehicles.html?type=bike">Electric okadas</a>
+          <a href="vehicles.html?type=keke">Electric kekes</a>
+          <a href="vehicles.html?type=car">Cars</a>
         </div>
         <div>
           <h4>Visit us</h4>
@@ -361,6 +356,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612071707"></script>
+<script src="script.js?v=202612072034"></script>
 </body>
 </html>
