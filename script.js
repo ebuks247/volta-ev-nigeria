@@ -117,15 +117,44 @@ if ($("#finder")) $("#finder").addEventListener("submit", (e) => {
 });
 renderListings();
 
+// ===== Odometer numbers: each digit rolls to its new value =====
+function setOdo(el, text) {
+  if (!el) return;
+  const chars = [...text];
+  const isDigit = (c) => c >= "0" && c <= "9";
+  const shape = chars.map((c) => (isDigit(c) ? "#" : c)).join("");
+  const rebuilt = el.dataset.shape !== shape;
+  if (rebuilt) {
+    el.innerHTML = '<span class="sr"></span><span class="odo" aria-hidden="true">' + chars.map((c) => isDigit(c)
+      ? '<span class="odo-d"><span class="odo-strip">' + "0123456789".split("").map((n) => "<span>" + n + "</span>").join("") + "</span></span>"
+      : '<span class="odo-c">' + (c === " " ? "&nbsp;" : c) + "</span>").join("") + "</span>";
+    el.dataset.shape = shape;
+  }
+  el.querySelector(".sr").textContent = text;
+  const strips = el.querySelectorAll(".odo-strip");
+  const roll = () => {
+    let i = 0;
+    chars.forEach((c) => { if (isDigit(c)) strips[i++].style.transform = "translateY(-" + Number(c) * 10 + "%)"; });
+  };
+  rebuilt ? requestAnimationFrame(() => requestAnimationFrame(roll)) : roll();
+}
+
+// Slider fill: how far along the track the thumb is
+function setFill(input) {
+  const p = (input.value - input.min) / (input.max - input.min) * 100;
+  input.style.setProperty("--p", p + "%");
+}
+
 // ===== Savings calculator (home) =====
 function updateSavings() {
   const km = Number($("#km").value);
   const petrol = km * PETROL_PER_KM * WORK_DAYS;
   const ev = km * EV_PER_KM * WORK_DAYS;
-  $("#km-out").textContent = km + " km";
-  $("#petrol-week").textContent = naira(petrol);
-  $("#ev-week").textContent = naira(ev);
-  $("#saving-week").textContent = naira(petrol - ev) + " a week";
+  setFill($("#km"));
+  setOdo($("#km-out"), km + " km");
+  setOdo($("#petrol-week"), naira(petrol));
+  setOdo($("#ev-week"), naira(ev));
+  setOdo($("#saving-week"), naira(petrol - ev) + " a week");
   $("#m-petrol").style.width = "100%";
   $("#m-ev").style.width = (ev / petrol * 100) + "%";
 }
@@ -140,11 +169,12 @@ function updateHire() {
   const ev = km * EV_PER_KM * WORK_DAYS;
   const plan = PLAN_WEEKLY[hirePlan];
   const left = petrol - ev - plan;
-  $("#h-km-out").textContent = km + " km";
-  $("#h-petrol").textContent = naira(petrol);
-  $("#h-ev").textContent = "−" + naira(ev);
-  $("#h-plan").textContent = "−" + naira(plan);
-  $("#h-left").textContent = left >= 0 ? naira(left) + " a week" : "−" + naira(-left) + " a week";
+  setFill($("#h-km"));
+  setOdo($("#h-km-out"), km + " km");
+  setOdo($("#h-petrol"), naira(petrol));
+  setOdo($("#h-ev"), "−" + naira(ev));
+  setOdo($("#h-plan"), "−" + naira(plan));
+  setOdo($("#h-left"), left >= 0 ? naira(left) + " a week" : "−" + naira(-left) + " a week");
 }
 if ($("#h-km")) {
   $("#h-km").addEventListener("input", updateHire);

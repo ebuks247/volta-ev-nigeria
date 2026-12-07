@@ -221,19 +221,46 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .calc { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 32px; }
 .calc .fine { margin-top: 20px; }
 .calc-slider { display: grid; grid-template-columns: 1fr auto; gap: 14px 12px; align-items: baseline; }
-.calc-slider span { font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.calc-slider > span { font-size: 14px; font-weight: 500; color: var(--ink-3); }
 .calc-slider output { font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
-.calc-slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--green); margin: 0; height: 24px; }
+.calc-slider input { grid-column: 1 / -1; }
+
+/* Volta slider: a charge bar with the Volta mark as the handle */
+.v-range { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0; background: transparent; cursor: pointer; --p: 43%; }
+.v-range:focus-visible { outline: none; }
+.v-range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, #16191C 0, #16191C calc(var(--p) - 6px), #E9EEF3 calc(var(--p) - 6px)); box-shadow: inset 0 1px 2px rgba(10,37,64,.08); }
+.v-range::-moz-range-track { height: 10px; border-radius: 99px; background: #E9EEF3; }
+.v-range::-moz-range-progress { height: 10px; border-radius: 99px; background: #16191C; }
+.v-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border: 0; border-radius: 10px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 0 0 3px var(--white), 0 6px 14px -2px rgba(10,37,64,.35); transition: transform .15s; }
+.v-range::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 10px; background: #16191C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M27 8 L13 27 H22 L19 40 L35 20 H26 Z' fill='%23D7F64A'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 0 0 3px var(--white), 0 6px 14px -2px rgba(10,37,64,.35); }
+.v-range:active::-webkit-slider-thumb { transform: scale(1.08); }
+.v-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime), 0 6px 14px -2px rgba(10,37,64,.35); }
+.v-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--lime); }
+.v-scale { grid-column: 1 / -1; position: relative; display: flex; justify-content: space-between; margin-top: -6px; padding-top: 12px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.v-scale i { position: absolute; left: 17px; right: 17px; top: 0; height: 6px; background-image: linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: calc((100% - 1px) / 23) 100%; }
+.v-scale i::after { content: ""; position: absolute; right: 0; top: 0; width: 1px; height: 100%; background: var(--line-2); }
+
+/* Odometer digits */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1.15; vertical-align: bottom; }
+.odo-d { display: inline-block; height: 1.15em; overflow: hidden; }
+.odo-strip { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.2, .85, .25, 1); }
+.odo-strip span, .odo-c { display: block; height: 1.15em; line-height: 1.15em; }
+.odo-d:nth-last-child(2) .odo-strip, .odo-d:nth-last-child(3) .odo-strip { transition-duration: .9s; }
+
+/* Cash icon beside the total */
+.total-amt { display: inline-flex; align-items: center; gap: 12px; }
+.cash-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: #E3F4EC; display: grid; place-items: center; }
+.cash-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .calc-rows { display: grid; gap: 22px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .calc-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.calc-row span { font-size: 15px; }
+.calc-row > span { font-size: 15px; }
 .calc-row b { color: var(--ink); font-weight: 500; }
 .meter { grid-column: 1 / -1; height: 8px; background: var(--tint); border-radius: 99px; overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 99px; transition: width .25s; }
 .meter-petrol { background: #C4CDD8; }
 .meter-ev { background: var(--green); }
 .calc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
-.calc-total span { font-weight: 500; color: var(--ink); }
+.calc-total > span { font-weight: 500; color: var(--ink); }
 .calc-total b { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: var(--green); }
 
 /* Segmented control (Volta Hire) */
@@ -244,7 +271,7 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
 .ledger div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .ledger b { color: var(--ink); font-weight: 500; }
 .ledger-total { border-bottom: 0 !important; padding-top: 18px !important; align-items: baseline; }
-.ledger-total span { color: var(--ink); font-weight: 500; }
+.ledger-total > span { color: var(--ink); font-weight: 500; }
 .ledger-total b { color: var(--green); font-size: 28px; letter-spacing: -0.03em; }
 
 /* ---------- Three businesses ---------- */
@@ -471,4 +498,12 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
   .plan-price b { font-size: 38px; }
   .faq summary { font-size: 16px; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
+}
+
+/* Totals wrap neatly on small screens */
+.ledger-total, .calc-total { flex-wrap: wrap; row-gap: 12px; }
+.ledger-total > span, .calc-total > span { flex: 1 1 150px; }
+@media (max-width: 640px) {
+  .ledger-total b, .calc-total b { font-size: 24px; }
+  .cash-icon { width: 32px; height: 32px; }
 }
