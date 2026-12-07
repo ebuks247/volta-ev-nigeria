@@ -3,21 +3,22 @@
 // Example: 2348012345678
 const WHATSAPP_NUMBER = "2340000000000";
 
-// Vehicles on the site. Change names, prices and details here.
+// Vehicles on the site. Change names, prices, labels and the two short features (chips) here.
 // weekly: the hire payment per week (use 0 if the vehicle is cash or order only).
+// status: "in" (in stock), "soon" (arriving) or "order" (sourced to order). chips: two short features.
 const VEHICLES = [
-  { type: "bike", name: "Volta Okada S", tag: "In stock, Lagos", cash: "₦1,350,000", weekly: 25000, photo: "okada",
-    specs: ["About 100 km per charge", "Swap batteries at the Volta hub", "Built for passengers and dispatch"] },
-  { type: "bike", name: "Volta Dispatch", tag: "In stock, Lagos", cash: "₦1,450,000", weekly: 27000, photo: "dispatch",
-    specs: ["Rear rack for delivery boxes", "GPS tracking included", "Bulk prices for logistics firms"] },
-  { type: "keke", name: "Volta Keke 3", tag: "In stock, Lagos", cash: "₦3,100,000", weekly: 35000, photo: "keke",
-    specs: ["Three passengers and the driver", "Swappable battery pack", "For keke operators and fleets"] },
-  { type: "keke", name: "Volta Keke Cargo", tag: "Arriving January", cash: "₦3,300,000", weekly: 38000, photo: "kekeCargo",
-    specs: ["Flatbed for market goods", "Strong rear suspension", "Bulk deals for cooperatives"] },
-  { type: "car", name: "Range-extender SUV", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "suv",
-    specs: ["Electric drive with petrol backup", "No public charger needed", "For professionals and company fleets"] },
-  { type: "car", name: "Hybrid crossover", tag: "Sourced to order", cash: "Price on request", weekly: 0, photo: "saloon",
-    specs: ["Uses far less fuel", "Easy to service in Nigeria", "Suits ride-hailing work"] }
+  { type: "bike", name: "Volta Okada S", tag: "In stock, Lagos", status: "in", cash: "₦1,350,000", weekly: 25000, photo: "okada",
+    chips: ["100 km a charge", "Battery swaps"] },
+  { type: "bike", name: "Volta Dispatch", tag: "In stock, Lagos", status: "in", cash: "₦1,450,000", weekly: 27000, photo: "dispatch",
+    chips: ["Delivery rack", "GPS tracking"] },
+  { type: "keke", name: "Volta Keke 3", tag: "In stock, Lagos", status: "in", cash: "₦3,100,000", weekly: 35000, photo: "keke",
+    chips: ["3 passengers", "Swappable battery"] },
+  { type: "keke", name: "Volta Keke Cargo", tag: "Arriving January", status: "soon", cash: "₦3,300,000", weekly: 38000, photo: "kekeCargo",
+    chips: ["Flatbed", "Strong suspension"] },
+  { type: "car", name: "Range-extender SUV", tag: "Sourced to order", status: "order", cash: "Price on request", weekly: 0, photo: "suv",
+    chips: ["Petrol backup", "No charger needed"] },
+  { type: "car", name: "Hybrid crossover", tag: "Sourced to order", status: "order", cash: "Price on request", weekly: 0, photo: "saloon",
+    chips: ["Low fuel use", "Easy to service"] }
 ];
 
 // Photos (free to use under the Unsplash License). Every vehicle faces right:
@@ -71,17 +72,23 @@ function renderListings() {
   }
   listingsEl.innerHTML = list.map((v) => `
     <article class="listing">
-      <div class="listing-art">${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}<span class="listing-tag">${v.tag}</span></div>
+      <div class="listing-art">
+        ${photoTag(v.photo, "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px")}
+        <span class="listing-tag is-${v.status}"><i></i>${v.tag}</span>
+      </div>
       <div class="listing-body">
-        <span class="listing-kind">${KIND[v.type]}</span>
         <h3>${v.name}</h3>
-        <div class="listing-price">
-          <b>${v.cash}</b>
-          ${v.weekly && !directOnly ? `<span>or ${naira(v.weekly)} a week</span>` : ""}
+        <ul class="listing-chips">${v.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
+        <div class="listing-foot">
+          <div class="listing-price">
+            <b>${v.cash}</b>
+            ${v.weekly && !directOnly ? `<span>or ${naira(v.weekly)} a week</span>` : `<span>${v.weekly ? "Cash price" : "We quote on request"}</span>`}
+          </div>
+          <a class="ask" target="_blank" rel="noopener" aria-label="Ask about the ${v.name} on WhatsApp"
+             href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg>Ask
+          </a>
         </div>
-        <ul class="listing-specs">${v.specs.map((s) => `<li>${s}</li>`).join("")}</ul>
-        <a class="btn btn-outline btn-block" target="_blank" rel="noopener"
-           href="${whatsapp("Hello Volta, I'm interested in the " + v.name + ".")}">Ask about this ${v.type === "car" ? "car" : v.type === "keke" ? "keke" : "okada"}</a>
       </div>
     </article>`).join("");
 }
