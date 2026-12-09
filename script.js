@@ -322,16 +322,18 @@ if (pdpEl) {
   if (!v) { location.replace("vehicles.html"); }
   else {
     const [badge, place] = STATUS_TAG[v.status].split(", ");
+    const sub = v.weekly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
     document.title = `${v.name} | Volta`;
-    $("#pdp-crumb").textContent = v.name;
-    $("#pdp-kind").textContent = KIND[v.type];
     $("#pdp-name").textContent = v.name;
-    if (place) { $("#pdp-place").hidden = false; $("#pdp-place").innerHTML = PIN_ICON + place; }
-    $("#pdp-chips").innerHTML = v.chips.map((c) => `<li>${CHIP_ICON}${c}</li>`).join("");
-    $("#pdp-badges").innerHTML = `<span class="badge is-${v.status}">${badge}</span>` + (v.weekly ? `<span class="badge is-dark">Hire to own</span>` : "");
+    $("#pdp-subline").textContent = [KIND[v.type], ...v.chips].join(" · ");
+    $("#pdp-tags").innerHTML = `<span class="badge is-${v.status}">${badge}</span>` + (v.weekly ? `<span class="badge is-dark">Hire to own</span>` : "") +
+      (place ? `<span class="pdp-place">${PIN_ICON}${place}</span>` : "");
     $("#pdp-price").textContent = cashText(v);
-    $("#pdp-sub").textContent = v.weekly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
-    $("#pdp-ask").href = whatsapp("Hello Volta, I'm interested in the " + v.name + ".");
+    $("#pdp-sub").textContent = sub;
+    $("#pdp-flag").textContent = v.weekly ? "Hire to own" : v.price ? "Cash" : "Sourced to order";
+    const ask = whatsapp("Hello Volta, I'm interested in the " + v.name + ".");
+    $("#pdp-ask").href = ask; $("#bar-ask").href = ask;
+    $("#bar-price").textContent = cashText(v); $("#bar-sub").textContent = sub;
 
     // Second button: hire, cash order or a quote
     const second = $("#pdp-second");
@@ -339,17 +341,37 @@ if (pdpEl) {
     else if (v.price) { second.textContent = "Order for cash"; second.href = "direct.html#order"; }
     else { second.textContent = "Request a quote"; second.href = "connect.html#quote"; }
 
-    // Facts, from the plans and services on the other pages
+    // Key numbers, from the plans and services on the other pages
     const plan = { bike: { deposit: 100000, weeks: 78 }, keke: { deposit: 250000, weeks: 104 } }[v.type];
+    let stats;
+    if (v.weekly && plan) stats = [[naira(v.weekly), "Weekly hire payment"], [naira(plan.deposit), "Deposit"], [`${plan.weeks} weeks`, "Then it’s yours"], ["Included", "Battery swaps and servicing"]];
+    else if (v.price) stats = [[cashText(v), "Cash price"], [badge, place || "Availability"], ["Cash", "How you pay"]];
+    else stats = [["Sourced to order", "Availability"], ["On request", "Price"], ["Volta Connect", "Sourced by"]];
+    $("#pdp-stats").innerHTML = stats.map(([val, label]) => `<div><dd>${val}</dd><dt>${label}</dt></div>`).join("");
+
     const facts = [["Availability", STATUS_TAG[v.status]],
       ["How you pay", v.weekly ? "Hire to own or cash" : v.price ? "Cash" : "Quote on request"]];
-    if (v.weekly && plan) facts.push(["Deposit", naira(plan.deposit)], ["Hire term", `${plan.weeks} weeks, then it’s yours`], ["Battery swaps and servicing", "Included while you pay"]);
+    if (v.weekly) facts.push(["Cash price", cashText(v)]);
     if (!v.price) facts.push(["Sourced by", "Volta Connect"]);
     $("#pdp-facts").innerHTML = facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
 
     // More like this: same type first
     const more = VEHICLES.filter((x) => x !== v && x.type === v.type).concat(VEHICLES.filter((x) => x !== v && x.type !== v.type)).slice(0, 3);
     $("#pdp-more").innerHTML = more.map((x) => cardHTML(x, false)).join("");
+
+    // Price bar along the bottom once the price card has scrolled away
+    const bar = $("#buy-bar");
+    new IntersectionObserver(([en]) => {
+      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
+      bar.classList.toggle("on", on); bar.setAttribute("aria-hidden", !on); $("#bar-ask").tabIndex = on ? 0 : -1;
+    }).observe($("#pdp-card"));
+
+    // Full screen
+    $("#v-full").addEventListener("click", () => {
+      const el = $("#viewer");
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (el.requestFullscreen) el.requestFullscreen();
+    });
 
     // ----- Viewer: Photos and 360° view -----
     const stage = $("#viewer-stage");
