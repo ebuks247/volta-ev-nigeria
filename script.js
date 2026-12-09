@@ -9,7 +9,7 @@ const WHATSAPP_NUMBER = "2340000000000";
 // status: "in" (in stock), "soon" (arriving) or "order" (sourced to order). chips: two short features.
 // The first six show on the home page; every vehicle shows on the Vehicles page.
 const VEHICLES = [
-  { type: "bike", name: "Volta Okada S", status: "in", price: 1350000, weekly: 25000, photo: "okada",
+  { type: "bike", name: "Volta Okada S", range: 100, status: "in", price: 1350000, weekly: 25000, photo: "okada",
     chips: ["100 km a charge", "Battery swaps"] },
   { type: "bike", name: "Volta Dispatch", status: "in", price: 1450000, weekly: 27000, photo: "dispatch",
     chips: ["Delivery rack", "GPS tracking"] },
@@ -17,13 +17,15 @@ const VEHICLES = [
     chips: ["3 passengers", "Swappable battery"] },
   { type: "keke", name: "Volta Keke Cargo", status: "soon", price: 3300000, weekly: 38000, photo: "kekeCargo",
     chips: ["Flatbed", "Strong suspension"] },
-  { type: "car", name: "Range-extender SUV", status: "order", price: 0, weekly: 0, photo: "suv", photos: ["suv", "suv2", "suv3", "suv4"],
-    chips: ["Petrol backup", "No charger needed"] },
+  { type: "car", name: "Range-extender SUV", status: "order", price: 0, weekly: 0, photo: "suv", photos: ["suv", "suv2", "suv3", "suv4"], range: 200, extender: true,
+    chips: ["Petrol backup", "No charger needed"],
+    highlights: ["Small petrol engine charges the battery, so you never get stranded", "Plug in at home overnight on a normal socket", "About 1,000 km on a full tank and a full charge", "Powers your home appliances from the car", "Twin screens with navigation and a 360° camera", "Raised ground clearance for Lagos roads"],
+    specs: [["Electric range", "About 200 km"], ["Total range, tank and battery", "About 1,000 km"], ["Battery", "40 kWh"], ["Engine", "1.5 L petrol, charges the battery only"], ["Drive", "All-wheel drive, two motors"], ["Home charging", "7 kW AC, about 6 hours from empty"], ["Fast charging", "Up to 70 kW DC"], ["Seats", "5"], ["Boot", "500 L"], ["Wheels", "20″ alloy"]] },
   { type: "car", name: "Hybrid crossover", status: "order", price: 0, weekly: 0, photo: "saloon",
     chips: ["Low fuel use", "Easy to service"] },
-  { type: "bike", name: "Volta Okada Lite", status: "in", price: 1150000, weekly: 22000, photo: "okadaLite",
+  { type: "bike", name: "Volta Okada Lite", range: 80, status: "in", price: 1150000, weekly: 22000, photo: "okadaLite",
     chips: ["80 km a charge", "Light frame"] },
-  { type: "bike", name: "Volta Okada Max", status: "soon", price: 1650000, weekly: 30000, photo: "okadaMax",
+  { type: "bike", name: "Volta Okada Max", range: 140, status: "soon", price: 1650000, weekly: 30000, photo: "okadaMax",
     chips: ["140 km a charge", "Two batteries"] },
   { type: "keke", name: "Volta Keke Plus", status: "in", price: 3450000, weekly: 40000, photo: "kekePlus",
     chips: ["4 passengers", "Longer range"] },
@@ -35,6 +37,7 @@ const VEHICLES = [
     chips: ["Raised seating", "Home charging"] }
 ];
 // Each vehicle gets a web address from its name, e.g. vehicle.html?id=volta-okada-s
+// Optional: range (km on one charge) shows the trips section; highlights: ["..."] and specs: [["Battery", "84 kWh"], ...] show those sections.
 // Optional photo gallery: add  photos: ["key1", "key2", ...]  (keys from PHOTOS below; the first is the main photo).
 // Optional 360° view: add  spin: ["url1", "url2", ...]  (photos taken all around the vehicle, in order)
 // or  model: "url-of-a-3d-model.glb"  to a vehicle above.
@@ -334,26 +337,123 @@ if (pdpEl) {
     const ask = whatsapp("Hello Volta, I'm interested in the " + v.name + ".");
     $("#pdp-ask").href = ask; $("#bar-ask").href = ask;
     $("#bar-price").textContent = cashText(v); $("#bar-sub").textContent = sub;
-
-    // Second button: hire, cash order or a quote
-    const second = $("#pdp-second");
-    if (v.weekly) { second.textContent = "Apply to hire"; second.href = "hire.html#apply"; }
-    else if (v.price) { second.textContent = "Order for cash"; second.href = "direct.html#order"; }
-    else { second.textContent = "Request a quote"; second.href = "connect.html#quote"; }
-
-    // Key numbers, from the plans and services on the other pages
+    $("#pdp-test").href = whatsapp("Hello Volta, I'd like to book a test drive of the " + v.name + ".");
     const plan = { bike: { deposit: 100000, weeks: 78 }, keke: { deposit: 250000, weeks: 104 } }[v.type];
+    const noun = { bike: "okada", keke: "keke", car: "car" }[v.type];
+
+    // Main button: hire, cash order or a quote
+    const second = $("#pdp-second");
+    if (v.weekly) { second.textContent = "Apply to hire"; second.href = "hire.html#apply"; $("#pdp-ctanote").textContent = plan ? `${naira(plan.deposit)} deposit, then ${naira(v.weekly)} a week.` : ""; }
+    else if (v.price) { second.textContent = "Order for cash"; second.href = "direct.html#order"; $("#pdp-ctanote").textContent = "We inspect it, ship it, clear it and register it for you."; }
+    else { second.textContent = "Request a quote"; second.href = "connect.html#quote"; $("#pdp-ctanote").textContent = "We send you offers in about one week."; }
+
+    // Battery health line (in-stock vehicles have been tested)
+    const tested = v.status === "in";
+    const health = v.battery || 100;
+    if (tested) { $("#batt-row").hidden = false; $("#batt-row-val").textContent = health + "%"; $("#batt-row-fill").style.width = health + "%"; }
+
+    // Promises
+    const ticks = ["Free delivery in Lagos, Abuja and Port Harcourt", "7 days to return it, for any reason"];
+    if (v.weekly) ticks.push("Battery swaps and servicing included while you pay");
+    $("#pdp-ticks").innerHTML = ticks.map((x) => `<li>${x}</li>`).join("");
+
+    // Key numbers
     let stats;
-    if (v.weekly && plan) stats = [[naira(v.weekly), "Weekly hire payment"], [naira(plan.deposit), "Deposit"], [`${plan.weeks} weeks`, "Then it’s yours"], ["Included", "Battery swaps and servicing"]];
+    if (v.weekly && plan) stats = [[naira(v.weekly), "Weekly hire payment"], [naira(plan.deposit), "Deposit"], [`${plan.weeks} weeks`, "Then it’s yours"], [v.range ? `${v.range} km` : "Included", v.range ? "On one charge" : "Battery swaps and servicing"]];
     else if (v.price) stats = [[cashText(v), "Cash price"], [badge, place || "Availability"], ["Cash", "How you pay"]];
     else stats = [["Sourced to order", "Availability"], ["On request", "Price"], ["Volta Connect", "Sourced by"]];
     $("#pdp-stats").innerHTML = stats.map(([val, label]) => `<div><dd>${val}</dd><dt>${label}</dt></div>`).join("");
 
-    const facts = [["Availability", STATUS_TAG[v.status]],
-      ["How you pay", v.weekly ? "Hire to own or cash" : v.price ? "Cash" : "Quote on request"]];
-    if (v.weekly) facts.push(["Cash price", cashText(v)]);
-    if (!v.price) facts.push(["Sourced by", "Volta Connect"]);
-    $("#pdp-facts").innerHTML = facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
+    // ----- What it costs to run -----
+    const isCar = v.type === "car";
+    const km = $("#cost-km");
+    if (!isCar) { km.min = 500; km.max = 7500; km.value = 3000; $("#cost-min").textContent = "500 km"; $("#cost-max").textContent = "7,500 km"; }
+    $("#cost-intro").textContent = isCar ? "Charging at home costs a fraction of petrol. Move the slider to match how much you drive."
+      : "Charging costs a fraction of petrol. Move the slider to match how much you ride.";
+    $("#cost-petrol-label").textContent = noun;
+    if (!isCar) { document.querySelector(".cost-slider .frow span").textContent = "Distance you ride a month"; km.setAttribute("aria-label", "Distance you ride a month"); }
+    $("#cost-ev-label").textContent = isCar ? "This car, charged at home" : `This ${noun}, on electric`;
+    $("#cost-basis").textContent = isCar
+      ? "Based on Band A grid power, 21 kWh per 100 km for the electric car, and a petrol car using 9.5 L per 100 km."
+      : "Based on Nigeria’s Pi-CNG & EV office estimate: ₦22,500 of petrol against ₦4,500 of charging for 200 km, at ₦950 a litre and ₦209 a kWh.";
+    function updateCosts() {
+      const d = Number(km.value), kwh = Number($("#price-kwh").value) || 209, litre = Number($("#price-litre").value) || 950;
+      const petrolKm = isCar ? 9.5 / 100 * litre : 112.5 * litre / 950;
+      const evKm = isCar ? 21 / 100 * kwh : 22.5 * kwh / 209;
+      const petrol = d * petrolKm, ev = d * evKm, save = Math.max(0, petrol - ev);
+      setFill(km);
+      $("#cost-km-out").textContent = d.toLocaleString("en-NG") + " km";
+      $("#cost-petrol").textContent = naira(petrol) + " / month";
+      $("#cost-ev").textContent = naira(ev) + " / month";
+      setOdo($("#cost-save"), naira(save));
+      $("#cost-year").textContent = naira(save * 12);
+    }
+    [km, $("#price-kwh"), $("#price-litre")].forEach((el) => el.addEventListener("input", updateCosts));
+    updateCosts();
+
+    // ----- Range for the trips you make -----
+    if (v.range) {
+      $("#sec-range").hidden = false;
+      $("#range-intro").textContent = `About ${v.range} km on a full charge in everyday ${isCar ? "driving with the AC on" : "riding"}, ${tested ? `for this ${noun}’s ${health}% battery` : "on electric power alone"}. ${isCar ? "Most owners top up at home overnight." : "Swap batteries at the Volta hub in a few minutes."}`;
+      // Cars: trips between cities. Okadas and kekes: everyday runs across town.
+      const TRIPS = isCar ? {
+        "Lagos": [["Lagos", "Abeokuta", 81], ["Lagos", "Ibadan", 128], ["Lagos", "Ijebu-Ode", 110], ["Lagos", "Benin City", 316]],
+        "Abuja": [["Abuja", "Keffi", 55], ["Abuja", "Minna", 150], ["Abuja", "Kaduna", 190], ["Abuja", "Jos", 290]],
+        "Port Harcourt": [["Port Harcourt", "Aba", 65], ["Port Harcourt", "Owerri", 95], ["Port Harcourt", "Uyo", 135], ["Port Harcourt", "Enugu", 250]]
+      } : {
+        "Lagos": [["Yaba", "Lekki Phase 1", 22], ["Ikeja", "Victoria Island", 24], ["Ikorodu", "CMS", 38], ["Agege", "Ajah", 52]],
+        "Abuja": [["Nyanya", "Central Area", 18], ["Kubwa", "Wuse", 21], ["Lugbe", "Maitama", 24], ["Gwagwalada", "Garki", 50]],
+        "Port Harcourt": [["Rumuokoro", "Mile One", 9], ["Choba", "Trans-Amadi", 18], ["Eleme", "Borokiri", 26], ["Oyigbo", "GRA", 28]]
+      };
+      const ARROW = '<svg class="trip-arrow" viewBox="0 0 40 10" aria-hidden="true"><circle cx="3" cy="5" r="2.2"/><path d="M8 5h26M31 2l4 3-4 3"/></svg>';
+      const showTrips = (city) => {
+        $$(".city-tab").forEach((b) => { const on = b.dataset.city === city; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+        $("#trips").innerHTML = TRIPS[city].map(([from, to, d]) => {
+          const [msg, cls] = d * 2 <= v.range ? ["There and back on one charge", "ok"] : d <= v.range ? ["One way, charge to return", ""] : v.extender ? ["Petrol engine takes over on the way", ""] : ["Needs a charge on the way", "warn"];
+          return `<li><span class="trip-from">${from}</span>${ARROW}<span class="trip-to">${to}</span><span class="trip-km">${d} km</span><span class="trip-msg ${cls}">${msg}</span></li>`;
+        }).join("");
+      };
+      $$(".city-tab").forEach((b) => b.addEventListener("click", () => showTrips(b.dataset.city)));
+      showTrips("Lagos");
+    }
+
+    // ----- Checked before it's listed -----
+    $("#health-big").textContent = tested ? health + "%" : "Before handover";
+    $("#health-fill").style.width = (tested ? health : 0) + "%";
+    $("#health-note").textContent = tested ? "Battery health, tested 20 Nov 2026" : "Battery health is tested when it arrives in Lagos";
+    $("#sec-check").classList.toggle("untested", !tested);
+    const checks = [["Battery capacity test", `${health}% of new`], ["150-point inspection", "Passed"], ["Import and customs papers", "Verified"], ["VIN and service history", "Clean"], ["Accident or flood history", "None"]];
+    $("#check-rows").innerHTML = checks.map(([k, val]) => `<div><dt>${k}</dt><dd>${tested ? val : "Checked when it arrives"}</dd></div>`).join("");
+    $("#report-link").textContent = tested ? "Read the inspection report" : "Ask for the report when it arrives";
+    $("#report-link").href = whatsapp("Hello Volta, please send me the inspection report for the " + v.name + ".");
+
+    // ----- Highlights and full specifications -----
+    if (v.highlights && v.highlights.length) { $("#sec-highlights").hidden = false; $("#highlights").innerHTML = v.highlights.map((x) => `<li>${x}</li>`).join(""); }
+    if (v.specs && v.specs.length) { $("#sec-specs").hidden = false; $("#specs").innerHTML = v.specs.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join(""); }
+
+    // ----- Financing -----
+    if (v.price) {
+      $("#sec-finance").hidden = false;
+      let months = 24;
+      const down = $("#fin-down");
+      const monthly = (pct, m) => { const P = v.price * (1 - pct / 100), r = 0.30 / 12; return P * r / (1 - Math.pow(1 + r, -m)); };
+      function updateFin() {
+        const pct = Number(down.value);
+        setFill(down);
+        $("#fin-down-out").innerHTML = `${naira(v.price * pct / 100)} <span>· ${pct}%</span>`;
+        setOdo($("#fin-month"), naira(monthly(pct, months)));
+        $("#pdp-from").hidden = false;
+        $("#pdp-from").innerHTML = `From <b>${naira(monthly(pct, months))}</b>/mo · ${pct}% down <span aria-hidden="true">›</span>`;
+      }
+      down.addEventListener("input", updateFin);
+      $$(".term").forEach((b) => b.addEventListener("click", () => {
+        months = Number(b.dataset.m);
+        $$(".term").forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-checked", x === b); });
+        updateFin();
+      }));
+      $("#fin-qualify").href = whatsapp("Hello Volta, I'd like to check what financing I qualify for on the " + v.name + ".");
+      updateFin();
+    }
 
     // More like this: same type first
     const more = VEHICLES.filter((x) => x !== v && x.type === v.type).concat(VEHICLES.filter((x) => x !== v && x.type !== v.type)).slice(0, 3);

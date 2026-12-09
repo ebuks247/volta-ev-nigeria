@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612091327">
+<link rel="stylesheet" href="styles.css?v=202612091336">
 </head>
 <body data-page="vehicles">
 
@@ -95,18 +95,127 @@
       </div>
 
       <aside class="pdp-card" id="pdp-card">
-        <div class="pdp-card-head">
-          <span class="pdp-label">Price</span>
-          <span class="pdp-flag" id="pdp-flag"></span>
+        <div class="pdp-card-body">
+          <div class="pdp-card-head">
+            <span class="pdp-label">Price</span>
+            <span class="pdp-flag" id="pdp-flag"></span>
+          </div>
+          <b class="pdp-price" id="pdp-price">Price on request</b>
+          <p class="pdp-sub" id="pdp-sub">We quote on request</p>
+          <a class="pdp-from" id="pdp-from" href="#sec-finance" hidden></a>
+          <div class="batt-row" id="batt-row" hidden><span class="batt-icon batt-sm" aria-hidden="true"><i id="batt-row-fill"></i></span><span><b id="batt-row-val">100%</b> battery health</span><em id="batt-row-date">Tested 20 Nov</em></div>
+          <div class="pdp-ctas">
+            <a class="btn btn-primary btn-block" id="pdp-second" href="hire.html#apply">Apply to hire</a>
+            <p class="pdp-ctanote" id="pdp-ctanote"></p>
+            <a class="btn btn-outline btn-block" id="pdp-test" target="_blank" rel="noopener" href="#">Book a test drive</a>
+          </div>
+          <ul class="pdp-ticks" id="pdp-ticks"></ul>
         </div>
-        <b class="pdp-price" id="pdp-price">Price on request</b>
-        <p class="pdp-sub" id="pdp-sub">We quote on request</p>
-        <div class="pdp-ctas">
-          <a class="btn btn-primary btn-block" id="pdp-ask" target="_blank" rel="noopener" href="#">Ask about this vehicle on WhatsApp</a>
-          <a class="btn btn-outline btn-block" id="pdp-second" href="hire.html#apply">Apply to hire</a>
-        </div>
-        <dl class="pdp-facts" id="pdp-facts"></dl>
+        <a class="pdp-card-foot" id="pdp-ask" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2c-3.9 0-7 2.7-7 6.1 0 1.9 1 3.6 2.6 4.7l-.6 2.6 3-1.5c.6.2 1.3.3 2 .3 3.9 0 7-2.7 7-6.1s-3.1-6.1-7-6.1z"/></svg><span>Questions?</span> <b>Chat with us on WhatsApp</b></a>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band pdp-sec" id="sec-costs">
+  <div class="wrap">
+    <h2 class="pdp-h2">What it costs to run</h2>
+    <p class="pdp-intro" id="cost-intro">Charging at home costs a fraction of petrol. Move the slider to match how much you drive.</p>
+    <div class="cost-top">
+      <div class="cost-save">
+        <p class="cost-label">You’d save about</p>
+        <b class="cost-big" id="cost-save">₦0</b>
+        <p class="cost-year"><span>a month on fuel</span> · <span id="cost-year">₦0</span> a year</p>
+      </div>
+      <div class="cost-slider">
+        <div class="frow"><span>Distance you drive a month</span><output id="cost-km-out">1,500 km</output></div>
+        <span class="v-rail"><span class="v-seg" aria-hidden="true"></span><input type="range" class="v-range" id="cost-km" min="300" max="5000" step="100" value="1500" aria-label="Distance you drive a month"></span>
+        <span class="v-scale" aria-hidden="true"><span id="cost-min">300 km</span><span id="cost-max">5,000 km</span></span>
+      </div>
+    </div>
+    <dl class="line-rows">
+      <div><dt>Petrol <span id="cost-petrol-label">car</span></dt><dd id="cost-petrol">₦0 / month</dd></div>
+      <div><dt id="cost-ev-label">This car, charged at home</dt><dd id="cost-ev">₦0 / month</dd></div>
+    </dl>
+    <details class="assume">
+      <summary>Change assumptions</summary>
+      <div class="assume-fields">
+        <label><span>Electricity, ₦ per kWh</span><input type="number" id="price-kwh" value="209" min="1" inputmode="numeric"></label>
+        <label><span>Petrol, ₦ per litre</span><input type="number" id="price-litre" value="950" min="1" inputmode="numeric"></label>
+      </div>
+      <p class="fine" id="cost-basis">Based on Band A grid power, 21 kWh per 100 km for the electric car, and a petrol car using 9.5 L per 100 km.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band pdp-sec" id="sec-range" hidden>
+  <div class="wrap">
+    <h2 class="pdp-h2">Range for the trips you make</h2>
+    <p class="pdp-intro" id="range-intro"></p>
+    <div class="city-tabs" role="tablist" aria-label="Start from">
+      <button type="button" role="tab" class="city-tab is-on" data-city="Lagos" aria-selected="true">Lagos</button>
+      <button type="button" role="tab" class="city-tab" data-city="Abuja" aria-selected="false">Abuja</button>
+      <button type="button" role="tab" class="city-tab" data-city="Port Harcourt" aria-selected="false">Port Harcourt</button>
+    </div>
+    <ul class="trips" id="trips"></ul>
+  </div>
+</section>
+
+<section class="band pdp-sec" id="sec-check">
+  <div class="wrap">
+    <h2 class="pdp-h2">Checked before it’s listed</h2>
+    <p class="pdp-intro" id="check-intro">Every vehicle is inspected by our EV technicians in Lagos. You get the full report before you pay anything.</p>
+    <div class="check-grid">
+      <div class="health">
+        <b class="health-big" id="health-big">100%</b>
+        <span class="batt-icon" aria-hidden="true"><i id="health-fill"></i></span>
+        <p id="health-note">Battery health, tested 20 Nov 2026</p>
+      </div>
+      <dl class="line-rows check-rows" id="check-rows"></dl>
+    </div>
+    <p class="more-link"><a target="_blank" rel="noopener" id="report-link" href="#">Read the inspection report</a></p>
+  </div>
+</section>
+
+<section class="band pdp-sec" id="sec-highlights" hidden>
+  <div class="wrap">
+    <h2 class="pdp-h2">Highlights</h2>
+    <ul class="highlights" id="highlights"></ul>
+  </div>
+</section>
+
+<section class="band pdp-sec pdp-sec-tight" id="sec-specs" hidden>
+  <div class="wrap">
+    <details class="specs">
+      <summary>Full specifications</summary>
+      <dl class="line-rows" id="specs"></dl>
+    </details>
+  </div>
+</section>
+
+<section class="band pdp-sec" id="sec-finance" hidden>
+  <div class="wrap">
+    <h2 class="pdp-h2">Financing</h2>
+    <p class="pdp-intro">Most buyers pay in full, but you can spread the cost with our partner lenders. Pay in naira.</p>
+    <div class="fin-grid">
+      <div class="fin-controls">
+        <div class="frow"><span>Down payment</span><output id="fin-down-out"></output></div>
+        <span class="v-rail"><span class="v-seg" aria-hidden="true"></span><input type="range" class="v-range" id="fin-down" min="40" max="80" step="5" value="50" aria-label="Down payment, percent"></span>
+        <span class="v-scale" aria-hidden="true"><span>40%</span><span>80%</span></span>
+        <p class="fin-label">Pay over</p>
+        <div class="term-pills" role="radiogroup" aria-label="Pay over">
+          <button type="button" class="term" data-m="12" role="radio" aria-checked="false">12 mo</button>
+          <button type="button" class="term" data-m="18" role="radio" aria-checked="false">18 mo</button>
+          <button type="button" class="term is-on" data-m="24" role="radio" aria-checked="true">24 mo</button>
+          <button type="button" class="term" data-m="36" role="radio" aria-checked="false">36 mo</button>
+        </div>
+      </div>
+      <div class="fin-result">
+        <p class="cost-label">Estimated monthly payment</p>
+        <b class="fin-big" id="fin-month">₦0</b>
+        <p class="fin-note">Around 30% a year through our partner lenders, with at least 40% down. Most Volta buyers pay in full; financing is there if you need it.</p>
+        <a class="more-link-a" target="_blank" rel="noopener" id="fin-qualify" href="#">Check what you qualify for</a>
+      </div>
     </div>
   </div>
 </section>
@@ -166,6 +275,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612091327"></script>
+<script src="script.js?v=202612091336"></script>
 </body>
 </html>
