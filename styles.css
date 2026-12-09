@@ -822,3 +822,38 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
   .pdp-price b { font-size: 26px; }
 }
 [hidden] { display: none !important; }
+
+/* Vehicle page: Photos / 360° tabs, gallery, thumbnails */
+.media-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: var(--white); border: 1px solid var(--sand-2); border-radius: var(--pill); }
+.media-tab { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 18px; border: 0; border-radius: var(--pill); background: transparent; font-size: 14px; font-weight: 600; color: #6B7280; cursor: pointer; }
+.media-tab:hover { color: var(--night); }
+.media-tab.is-on { background: var(--night); color: var(--white); }
+.media-tab svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.media-tab.is-on svg { stroke: var(--lime); }
+.media-tab em { font-style: normal; font-size: 12px; font-weight: 600; min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: var(--pill); background: var(--sand); color: #6B7280; }
+.media-tab em:empty { display: none; }
+.media-tab.is-on em { background: var(--lime); color: var(--night); }
+
+.gal-arrow { position: absolute; top: 50%; z-index: 2; width: 42px; height: 42px; margin-top: -21px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--night); font-size: 24px; line-height: 1; padding-bottom: 3px; cursor: pointer; box-shadow: 0 4px 14px rgba(17,18,20,.18); transition: transform .15s; }
+.gal-arrow:hover { transform: scale(1.06); }
+.gal-prev { left: 14px; }
+.gal-next { right: 14px; }
+.gal-count { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 4px 11px; border-radius: var(--pill); background: rgba(17,18,20,.75); color: var(--white); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.thumb { position: relative; flex: none; width: 96px; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #E6E4DD; cursor: pointer; opacity: .7; transition: opacity .15s, border-color .15s; }
+.thumb .photo { position: absolute; inset: 0; }
+.thumb:hover { opacity: 1; }
+.thumb.is-on { border-color: var(--night); opacity: 1; }
+
+.v-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 32px; text-align: center; }
+.v-empty-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--night); margin-bottom: 6px; }
+.v-empty-mark svg { width: 30px; height: 30px; fill: none; stroke: var(--lime); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.v-empty h3 { font-size: 20px; font-weight: 600; color: var(--night); }
+.v-empty p { max-width: 30em; font-size: 15px; color: #6B7280; }
+.v-empty .btn { margin-top: 8px; }
+@media (max-width: 640px) {
+  .media-tabs { display: flex; }
+  .media-tab { flex: 1; justify-content: center; padding: 0 10px; }
+  .thumb { width: 76px; }
+  .gal-arrow { width: 36px; height: 36px; margin-top: -18px; font-size: 20px; }
+}

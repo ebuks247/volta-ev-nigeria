@@ -40,9 +40,10 @@ The home page shows the first six.
 
 ## Vehicle pages and the 360° view
 
-Every vehicle has its own page, `vehicle.html?id=<name>` (for example `vehicle.html?id=range-extender-suv`).
+Every vehicle has its own page, `vehicle.html?id=<name>` (for example `vehicle.html?id=range-extender-suv`), with a Photos tab and a 360° view tab.
 Clicking a card opens it. To give a vehicle a 360° view, add one of these to its line in `VEHICLES`:
 
+- `photos: ["suv", "suv2", ...]`: extra photos for the Photos tab (names from `PHOTOS` in `script.js`)
 - `spin: ["photo-1.jpg", "photo-2.jpg", ...]`: 24 to 36 photos taken while walking around the vehicle, in order
 - `model: "vehicle.glb"`: a 3D model of the vehicle
 

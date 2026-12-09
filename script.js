@@ -17,7 +17,7 @@ const VEHICLES = [
     chips: ["3 passengers", "Swappable battery"] },
   { type: "keke", name: "Volta Keke Cargo", status: "soon", price: 3300000, weekly: 38000, photo: "kekeCargo",
     chips: ["Flatbed", "Strong suspension"] },
-  { type: "car", name: "Range-extender SUV", status: "order", price: 0, weekly: 0, photo: "suv",
+  { type: "car", name: "Range-extender SUV", status: "order", price: 0, weekly: 0, photo: "suv", photos: ["suv", "suv2", "suv3", "suv4"],
     chips: ["Petrol backup", "No charger needed"] },
   { type: "car", name: "Hybrid crossover", status: "order", price: 0, weekly: 0, photo: "saloon",
     chips: ["Low fuel use", "Easy to service"] },
@@ -35,6 +35,7 @@ const VEHICLES = [
     chips: ["Raised seating", "Home charging"] }
 ];
 // Each vehicle gets a web address from its name, e.g. vehicle.html?id=volta-okada-s
+// Optional photo gallery: add  photos: ["key1", "key2", ...]  (keys from PHOTOS below; the first is the main photo).
 // Optional 360° view: add  spin: ["url1", "url2", ...]  (photos taken all around the vehicle, in order)
 // or  model: "url-of-a-3d-model.glb"  to a vehicle above.
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -51,6 +52,9 @@ const PHOTOS = {
   kekeCargo: { id: "1742282302368-823c94c174ea", focus: "55% 75%", flip: true,  alt: "Black keke parked at the roadside" },
   suv:       { id: "1711921127509-ad697497c7f3", focus: "40% 60%", flip: false, alt: "Silver electric SUV on a gravel road" },
   saloon:    { id: "1657180220872-3cb760683349", focus: "50% 65%", flip: false, alt: "White hybrid crossover parked on a road" },
+  suv2:      { id: "1711921127505-f4a8727329a5", focus: "60% 60%", flip: false, alt: "Silver SUV from the front, on a mountain road" },
+  suv3:      { id: "1711921127533-d227262a6705", focus: "50% 75%", flip: false, alt: "Silver SUV parked below a mountain" },
+  suv4:      { id: "1711921127489-563c91b5fa35", focus: "35% 80%", flip: false, alt: "Silver SUV in front of autumn trees" },
   okadaLite: { id: "1648204834832-78e68052c04f", focus: "50% 60%", flip: true,  alt: "Black electric scooter parked on a road" },
   okadaMax:  { id: "1607088797610-020db7a14cd5", focus: "50% 60%", flip: false, alt: "Orange and black electric motorcycle on a road" },
   kekePlus:  { id: "1776283925399-4fa4e2b3564d", focus: "50% 60%", flip: false, alt: "Red keke parked on a street" },
@@ -347,50 +351,88 @@ if (pdpEl) {
     const more = VEHICLES.filter((x) => x !== v && x.type === v.type).concat(VEHICLES.filter((x) => x !== v && x.type !== v.type)).slice(0, 3);
     $("#pdp-more").innerHTML = more.map((x) => cardHTML(x, false)).join("");
 
-    // ----- Viewer -----
+    // ----- Viewer: Photos and 360° view -----
     const stage = $("#viewer-stage");
     const p = PHOTOS[v.photo];
-    if (v.model) {
-      // A 3D model: drag to turn, spins on its own
-      if (!customElements.get("model-viewer")) {
-        const s = document.createElement("script");
-        s.type = "module";
-        s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
-        document.head.appendChild(s);
-      }
-      stage.innerHTML = `<model-viewer src="${v.model}" alt="${p.alt}, 3D model" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" exposure="1" camera-orbit="35deg 75deg auto"></model-viewer>`;
-      $("#viewer-chip").hidden = false; $("#viewer-hint").hidden = false;
-    } else if (v.spin && v.spin.length > 1) {
-      // A ring of photos: drag, arrows or keys turn it
-      const frames = v.spin;
-      let i = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer = null;
-      stage.innerHTML = `<img class="spin-img" alt="${p.alt}, 360° view" draggable="false" src="${frames[0]}">`;
-      frames.forEach((src) => { const im = new Image(); im.src = src; });
-      const img = stage.querySelector("img");
-      const show = (n) => { i = (n + frames.length) % frames.length; img.src = frames[i]; };
-      const setPlay = (on) => {
-        playing = on; $("#v-play").textContent = on ? "Pause" : "Play"; $("#v-play").setAttribute("aria-pressed", on);
-        clearInterval(timer); if (on) timer = setInterval(() => show(i + 1), 90);
-      };
-      let startX = null, startI = 0;
-      stage.addEventListener("pointerdown", (e) => { startX = e.clientX; startI = i; setPlay(false); stage.setPointerCapture(e.pointerId); stage.classList.add("grabbing"); });
-      stage.addEventListener("pointermove", (e) => { if (startX !== null) show(startI - Math.round((e.clientX - startX) / 8)); });
-      const end = () => { startX = null; stage.classList.remove("grabbing"); };
-      stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-      stage.tabIndex = 0;
-      stage.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") { setPlay(false); show(i - 1); e.preventDefault(); }
-        if (e.key === "ArrowRight") { setPlay(false); show(i + 1); e.preventDefault(); }
-      });
-      $("#v-left").addEventListener("click", () => { setPlay(false); show(i - 1); });
-      $("#v-right").addEventListener("click", () => { setPlay(false); show(i + 1); });
-      $("#v-play").addEventListener("click", () => setPlay(!playing));
-      $("#viewer-chip").hidden = false; $("#viewer-hint").hidden = false; $("#viewer-bar").hidden = false;
-      setPlay(playing);
-    } else {
-      // No 360° set yet: the photo
-      stage.innerHTML = photoTag(v.photo, "(max-width: 960px) 100vw, 720px").replace('loading="lazy"', 'loading="eager"');
+    const gallery = (v.photos && v.photos.length ? v.photos : [v.photo]).filter((k) => PHOTOS[k]);
+    const has360 = !!(v.model || (v.spin && v.spin.length > 1));
+    let g = 0, spinTimer = null;
+    const big = (key) => photoTag(key, "(max-width: 960px) 100vw, 760px").replace('loading="lazy"', 'loading="eager"');
+    const showEls = (ids, on) => ids.forEach((x) => ($(x).hidden = !on));
+
+    $("#photo-count").textContent = gallery.length > 1 ? gallery.length : "";
+    $("#thumbs").innerHTML = gallery.map((k, n) =>
+      `<button type="button" class="thumb${n === 0 ? " is-on" : ""}" data-n="${n}" aria-label="Photo ${n + 1} of ${gallery.length}">${photoTag(k, "120px")}</button>`).join("");
+
+    function showPhoto(n) {
+      g = (n + gallery.length) % gallery.length;
+      stage.innerHTML = big(gallery[g]);
+      $("#gal-count").textContent = `${g + 1} / ${gallery.length}`;
+      $$(".thumb").forEach((b, i) => b.classList.toggle("is-on", i === g));
     }
+    $("#gal-prev").addEventListener("click", () => showPhoto(g - 1));
+    $("#gal-next").addEventListener("click", () => showPhoto(g + 1));
+    $("#thumbs").addEventListener("click", (e) => { const b = e.target.closest(".thumb"); if (b) showPhoto(Number(b.dataset.n)); });
+
+    function show360() {
+      if (v.model) {
+        if (!customElements.get("model-viewer")) {
+          const s = document.createElement("script");
+          s.type = "module";
+          s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
+          document.head.appendChild(s);
+        }
+        stage.innerHTML = `<model-viewer src="${v.model}" alt="${p.alt}, 3D model" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" camera-orbit="35deg 75deg auto"></model-viewer>`;
+        showEls(["#viewer-hint"], true);
+      } else if (has360) {
+        const frames = v.spin;
+        let i = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        stage.innerHTML = `<img class="spin-img" alt="${p.alt}, 360° view" draggable="false" src="${frames[0]}">`;
+        frames.forEach((src) => { const im = new Image(); im.src = src; });
+        const img = stage.querySelector("img");
+        const show = (n) => { i = (n + frames.length) % frames.length; img.src = frames[i]; };
+        const setPlay = (on) => {
+          playing = on; $("#v-play").textContent = on ? "Pause" : "Play"; $("#v-play").setAttribute("aria-pressed", on);
+          clearInterval(spinTimer); if (on) spinTimer = setInterval(() => show(i + 1), 90);
+        };
+        let startX = null, startI = 0;
+        stage.onpointerdown = (e) => { if (!stage.querySelector(".spin-img")) return; startX = e.clientX; startI = i; setPlay(false); stage.setPointerCapture(e.pointerId); stage.classList.add("grabbing"); };
+        stage.onpointermove = (e) => { if (startX !== null) show(startI - Math.round((e.clientX - startX) / 8)); };
+        stage.onpointerup = stage.onpointercancel = () => { startX = null; stage.classList.remove("grabbing"); };
+        stage.tabIndex = 0;
+        stage.onkeydown = (e) => {
+          if (!stage.querySelector(".spin-img")) return;
+          if (e.key === "ArrowLeft") { setPlay(false); show(i - 1); e.preventDefault(); }
+          if (e.key === "ArrowRight") { setPlay(false); show(i + 1); e.preventDefault(); }
+        };
+        $("#v-left").onclick = () => { setPlay(false); show(i - 1); };
+        $("#v-right").onclick = () => { setPlay(false); show(i + 1); };
+        $("#v-play").onclick = () => setPlay(!playing);
+        showEls(["#viewer-hint", "#viewer-bar"], true);
+        setPlay(playing);
+      } else {
+        // No 360° set yet
+        stage.innerHTML = `<div class="v-empty">
+          <span class="v-empty-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 4 0 0 0 18 0"/><path d="M21 12a9 4 0 0 0-14-3.3"/><path d="M7 5.5v3.4h3.4"/></svg></span>
+          <h3>360° view coming soon</h3>
+          <p>We’re photographing this vehicle all the way round. Until then, ask us on WhatsApp for a walk-around video.</p>
+          <a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="${whatsapp("Hello Volta, please send me a walk-around video of the " + v.name + ".")}">Ask for a video</a>
+        </div>`;
+      }
+    }
+
+    function setTab(which) {
+      const photos = which === "photos";
+      $("#tab-photos").classList.toggle("is-on", photos); $("#tab-photos").setAttribute("aria-selected", photos);
+      $("#tab-360").classList.toggle("is-on", !photos); $("#tab-360").setAttribute("aria-selected", !photos);
+      clearInterval(spinTimer); stage.tabIndex = -1;
+      showEls(["#viewer-hint", "#viewer-bar"], false);
+      showEls(["#gal-prev", "#gal-next", "#gal-count", "#thumbs"], photos && gallery.length > 1);
+      if (photos) showPhoto(g); else show360();
+    }
+    $("#tab-photos").addEventListener("click", () => setTab("photos"));
+    $("#tab-360").addEventListener("click", () => setTab("360"));
+    setTab(new URLSearchParams(location.search).get("view") === "360" ? "360" : "photos");
   }
 }
 
