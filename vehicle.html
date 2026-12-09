@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle | Volta electric okadas, kekes and cars</title>
+<meta name="description" content="See this vehicle in 360°, its price, weekly hire payment and how to buy it from Volta.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=202612091316">
+</head>
+<body data-page="vehicles">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo" aria-label="Volta home">
+      <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+      <span>volta</span>
+    </a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="vehicles.html" aria-current="page">Vehicles</a>
+      <div class="has-menu">
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="biz-menu">Businesses<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="dropdown" id="biz-menu">
+          <a class="drop-item" href="connect.html">
+            <span class="drop-icon drop-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Connect</b><small>We match EV sellers with fleets, unions and riders, for a fee the seller pays.</small></span>
+          </a>
+          <a class="drop-item" href="direct.html">
+            <span class="drop-icon drop-direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Direct</b><small>Factory-direct okadas and kekes, imported from China and sold for cash in Lagos.</small></span>
+          </a>
+          <a class="drop-item" href="hire.html">
+            <span class="drop-icon drop-hire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2L13.5 2z"/></svg></span>
+            <span><b>Volta Hire</b><small>Small deposit, weekly payments, and the vehicle is yours in 18 to 24 months.</small></span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#savings">Savings</a>
+      <a href="index.html#faq">Help</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="connect.html#quote" class="link-quiet">Bulk orders</a>
+      <a href="hire.html#apply" class="btn btn-primary btn-small">Apply to hire<span class="chev-r" aria-hidden="true">›</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="band pdp-band">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="vehicles.html">Vehicles</a><span aria-hidden="true">/</span><span aria-current="page" id="pdp-crumb">Vehicle</span></nav>
+
+    <div class="pdp" id="pdp">
+      <div class="pdp-media">
+        <div class="viewer" id="viewer" aria-label="Vehicle view">
+          <div class="viewer-stage" id="viewer-stage"></div>
+          <div class="viewer-top">
+            <div class="listing-badges" id="pdp-badges"></div>
+            <span class="viewer-chip" id="viewer-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 4 0 0 0 18 0"/><path d="M21 12a9 4 0 0 0-14-3.3"/><path d="M7 5.5v3.4h3.4"/></svg>360° view</span>
+          </div>
+          <p class="viewer-hint" id="viewer-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3"/></svg>Drag to turn the vehicle</p>
+        </div>
+        <div class="viewer-bar" id="viewer-bar" hidden>
+          <button type="button" class="vbtn" id="v-left" aria-label="Turn left">‹</button>
+          <button type="button" class="vbtn vbtn-play" id="v-play" aria-pressed="true">Pause</button>
+          <button type="button" class="vbtn" id="v-right" aria-label="Turn right">›</button>
+        </div>
+      </div>
+
+      <aside class="pdp-info">
+        <p class="listing-kind" id="pdp-kind">Car</p>
+        <h1 class="pdp-title" id="pdp-name">Vehicle</h1>
+        <p class="pdp-place" id="pdp-place" hidden></p>
+        <ul class="listing-chips pdp-chips" id="pdp-chips"></ul>
+
+        <div class="pdp-price">
+          <b id="pdp-price">Price on request</b>
+          <span id="pdp-sub">We quote on request</span>
+        </div>
+
+        <div class="pdp-ctas">
+          <a class="btn btn-primary btn-block" id="pdp-ask" target="_blank" rel="noopener" href="#">Ask about this vehicle on WhatsApp</a>
+          <a class="btn btn-outline btn-block" id="pdp-second" href="hire.html#apply">Apply to hire</a>
+        </div>
+
+        <dl class="pdp-facts" id="pdp-facts"></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pdp-more-band">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="sec-title" id="pdp-more-title">More vehicles like this</h2>
+      <a href="vehicles.html" class="btn btn-outline btn-small">View all<span class="chev-r" aria-hidden="true">›</span></a>
+    </div>
+    <div class="listings" id="pdp-more"></div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="assets/logo-mark.svg" alt="" width="28" height="28"><span>volta</span></a>
+        <p>Electric vehicles for people who work on Nigerian roads.</p>
+        <a class="btn btn-outline btn-small wa-link" href="#">Chat on WhatsApp</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Businesses</h4>
+          <a href="connect.html">Volta Connect</a>
+          <a href="direct.html">Volta Direct</a>
+          <a href="hire.html">Volta Hire</a>
+        </div>
+        <div>
+          <h4>Vehicles</h4>
+          <a href="vehicles.html?type=bike">Electric okadas</a>
+          <a href="vehicles.html?type=keke">Electric kekes</a>
+          <a href="vehicles.html?type=car">Cars</a>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <p>[Office address, Lagos]</p>
+          <p>[email@volta-ev.ng]</p>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="year"></span> Volta EV Nigeria</p>
+      <p>Prices in naira. Figures are estimates and can change.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=202612091316"></script>
+</body>
+</html>

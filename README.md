@@ -38,6 +38,16 @@ Vehicle photos are from Unsplash and free to use under the Unsplash License: inc
 availability, how you pay and weekly payment. To add a vehicle, add a line to `VEHICLES` and a photo to `PHOTOS`.
 The home page shows the first six.
 
+## Vehicle pages and the 360° view
+
+Every vehicle has its own page, `vehicle.html?id=<name>` (for example `vehicle.html?id=range-extender-suv`).
+Clicking a card opens it. To give a vehicle a 360° view, add one of these to its line in `VEHICLES`:
+
+- `spin: ["photo-1.jpg", "photo-2.jpg", ...]`: 24 to 36 photos taken while walking around the vehicle, in order
+- `model: "vehicle.glb"`: a 3D model of the vehicle
+
+Without either, the page shows the normal photo.
+
 ## Design system: shapes
 
 Every surface on the site uses one of four corner sizes, set at the top of `styles.css`:

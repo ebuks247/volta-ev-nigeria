@@ -34,6 +34,11 @@ const VEHICLES = [
   { type: "car", name: "Electric crossover", status: "order", price: 0, weekly: 0, photo: "evCross",
     chips: ["Raised seating", "Home charging"] }
 ];
+// Each vehicle gets a web address from its name, e.g. vehicle.html?id=volta-okada-s
+// Optional 360° view: add  spin: ["url1", "url2", ...]  (photos taken all around the vehicle, in order)
+// or  model: "url-of-a-3d-model.glb"  to a vehicle above.
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+VEHICLES.forEach((v) => (v.id = slug(v.name)));
 // The labels shown on each card for each status. "Arriving January" can be changed here.
 const STATUS_TAG = { in: "In stock, Lagos", soon: "Arriving January", order: "Sourced to order" };
 
@@ -97,7 +102,7 @@ function cardHTML(v, cashOnly) {
       </div>
       <div class="listing-body">
         <p class="listing-kind">${KIND[v.type]}</p>
-        <h3>${v.name}</h3>
+        <h3><a class="listing-link" href="vehicle.html?id=${v.id}">${v.name}</a></h3>
         <ul class="listing-chips">${v.chips.map((c) => `<li>${CHIP_ICON}${c}</li>`).join("")}</ul>
         <div class="listing-foot">
           <div class="listing-price"><b>${cashText(v)}</b><span>${sub}</span></div>
@@ -303,6 +308,90 @@ if (shopGrid) {
   $("#apply-filters").addEventListener("click", () => openPanel(false));
 
   render();
+}
+
+// ===== Vehicle page (vehicle.html?id=...) =====
+const pdpEl = $("#pdp");
+if (pdpEl) {
+  const id = new URLSearchParams(location.search).get("id");
+  const v = VEHICLES.find((x) => x.id === id);
+  if (!v) { location.replace("vehicles.html"); }
+  else {
+    const [badge, place] = STATUS_TAG[v.status].split(", ");
+    document.title = `${v.name} | Volta`;
+    $("#pdp-crumb").textContent = v.name;
+    $("#pdp-kind").textContent = KIND[v.type];
+    $("#pdp-name").textContent = v.name;
+    if (place) { $("#pdp-place").hidden = false; $("#pdp-place").innerHTML = PIN_ICON + place; }
+    $("#pdp-chips").innerHTML = v.chips.map((c) => `<li>${CHIP_ICON}${c}</li>`).join("");
+    $("#pdp-badges").innerHTML = `<span class="badge is-${v.status}">${badge}</span>` + (v.weekly ? `<span class="badge is-dark">Hire to own</span>` : "");
+    $("#pdp-price").textContent = cashText(v);
+    $("#pdp-sub").textContent = v.weekly ? `or ${naira(v.weekly)} a week` : v.price ? "Cash price" : "We quote on request";
+    $("#pdp-ask").href = whatsapp("Hello Volta, I'm interested in the " + v.name + ".");
+
+    // Second button: hire, cash order or a quote
+    const second = $("#pdp-second");
+    if (v.weekly) { second.textContent = "Apply to hire"; second.href = "hire.html#apply"; }
+    else if (v.price) { second.textContent = "Order for cash"; second.href = "direct.html#order"; }
+    else { second.textContent = "Request a quote"; second.href = "connect.html#quote"; }
+
+    // Facts, from the plans and services on the other pages
+    const plan = { bike: { deposit: 100000, weeks: 78 }, keke: { deposit: 250000, weeks: 104 } }[v.type];
+    const facts = [["Availability", STATUS_TAG[v.status]],
+      ["How you pay", v.weekly ? "Hire to own or cash" : v.price ? "Cash" : "Quote on request"]];
+    if (v.weekly && plan) facts.push(["Deposit", naira(plan.deposit)], ["Hire term", `${plan.weeks} weeks, then it’s yours`], ["Battery swaps and servicing", "Included while you pay"]);
+    if (!v.price) facts.push(["Sourced by", "Volta Connect"]);
+    $("#pdp-facts").innerHTML = facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
+
+    // More like this: same type first
+    const more = VEHICLES.filter((x) => x !== v && x.type === v.type).concat(VEHICLES.filter((x) => x !== v && x.type !== v.type)).slice(0, 3);
+    $("#pdp-more").innerHTML = more.map((x) => cardHTML(x, false)).join("");
+
+    // ----- Viewer -----
+    const stage = $("#viewer-stage");
+    const p = PHOTOS[v.photo];
+    if (v.model) {
+      // A 3D model: drag to turn, spins on its own
+      if (!customElements.get("model-viewer")) {
+        const s = document.createElement("script");
+        s.type = "module";
+        s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
+        document.head.appendChild(s);
+      }
+      stage.innerHTML = `<model-viewer src="${v.model}" alt="${p.alt}, 3D model" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" exposure="1" camera-orbit="35deg 75deg auto"></model-viewer>`;
+      $("#viewer-chip").hidden = false; $("#viewer-hint").hidden = false;
+    } else if (v.spin && v.spin.length > 1) {
+      // A ring of photos: drag, arrows or keys turn it
+      const frames = v.spin;
+      let i = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer = null;
+      stage.innerHTML = `<img class="spin-img" alt="${p.alt}, 360° view" draggable="false" src="${frames[0]}">`;
+      frames.forEach((src) => { const im = new Image(); im.src = src; });
+      const img = stage.querySelector("img");
+      const show = (n) => { i = (n + frames.length) % frames.length; img.src = frames[i]; };
+      const setPlay = (on) => {
+        playing = on; $("#v-play").textContent = on ? "Pause" : "Play"; $("#v-play").setAttribute("aria-pressed", on);
+        clearInterval(timer); if (on) timer = setInterval(() => show(i + 1), 90);
+      };
+      let startX = null, startI = 0;
+      stage.addEventListener("pointerdown", (e) => { startX = e.clientX; startI = i; setPlay(false); stage.setPointerCapture(e.pointerId); stage.classList.add("grabbing"); });
+      stage.addEventListener("pointermove", (e) => { if (startX !== null) show(startI - Math.round((e.clientX - startX) / 8)); });
+      const end = () => { startX = null; stage.classList.remove("grabbing"); };
+      stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+      stage.tabIndex = 0;
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { setPlay(false); show(i - 1); e.preventDefault(); }
+        if (e.key === "ArrowRight") { setPlay(false); show(i + 1); e.preventDefault(); }
+      });
+      $("#v-left").addEventListener("click", () => { setPlay(false); show(i - 1); });
+      $("#v-right").addEventListener("click", () => { setPlay(false); show(i + 1); });
+      $("#v-play").addEventListener("click", () => setPlay(!playing));
+      $("#viewer-chip").hidden = false; $("#viewer-hint").hidden = false; $("#viewer-bar").hidden = false;
+      setPlay(playing);
+    } else {
+      // No 360° set yet: the photo
+      stage.innerHTML = photoTag(v.photo, "(max-width: 960px) 100vw, 720px").replace('loading="lazy"', 'loading="eager"');
+    }
+  }
 }
 
 // ===== Odometer numbers: each digit rolls to its new value =====
