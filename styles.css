@@ -1060,3 +1060,23 @@ a:hover .chev-r, button:hover .chev-r { transform: translate(2px, -1px); }
   .pdp-card-body { padding: 22px 18px; }
   .pdp-card-foot { padding: 14px 18px; }
 }
+
+/* Vehicle page: price card runs across the page, under the key numbers */
+.pdp { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.pdp-card { position: static; }
+.pdp-card-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; }
+.pdp-card-body > * { padding: 26px 28px; }
+.pdp-card-body > * + * { border-left: 1px solid var(--sand-2); }
+.pdp-card .pdp-ctas { margin-top: 0; display: flex; flex-direction: column; justify-content: center; }
+.pdp-card .pdp-ticks { margin: 0; border-top: 0; align-content: center; }
+.pdp-card .batt-row { margin-top: 16px; }
+@media (max-width: 1000px) {
+  .pdp-card-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pdp-card-body .pdp-ticks { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--sand-2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pdp-card-body { grid-template-columns: minmax(0, 1fr); }
+  .pdp-card-body > * { padding: 22px 18px; }
+  .pdp-card-body > * + * { border-left: 0; border-top: 1px solid var(--sand-2); }
+  .pdp-card-body .pdp-ticks { grid-template-columns: minmax(0, 1fr); }
+}
